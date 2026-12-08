@@ -347,8 +347,254 @@ button{cursor:pointer}
 .save-btn:hover{filter:brightness(1.2)}
 .modal-foot .right{display:flex;gap:8px}
 #toast{position:fixed;top:22px;left:50%;z-index:120;transform:translateX(-50%);padding:9px 14px;border:1px solid rgba(103,232,249,.3);background:rgba(2,12,17,.92);backdrop-filter:blur(12px);font-size:8px;letter-spacing:.14em;color:#b9f5fd;box-shadow:0 0 30px rgba(34,211,238,.12);visibility:hidden;opacity:0;white-space:nowrap}
+
+/* ===== PHASE 1 // GEMINI ENTRY + AGENT PIPELINE ===== */
+.action-row.entry-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.entry-demo-btn{border-color:rgba(251,191,36,.5);background:linear-gradient(180deg,rgba(251,191,36,.13),rgba(24,17,4,.72));box-shadow:0 0 25px rgba(251,191,36,.08),inset 0 0 20px rgba(251,191,36,.045)}
+.entry-demo-btn:hover{filter:brightness(1.2)}
+.entry-demo-btn .btn-arrow{border-color:rgba(251,191,36,.5);color:#ffe6a3}
+.entry-demo-btn .btn-content{letter-spacing:.22em}
+.entry-mode .live-dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.entry-mode[data-mode="live"] .live-dot{background:var(--green);box-shadow:0 0 9px var(--green)}
+.entry-cal-tools{display:flex;align-items:center;gap:10px;min-width:0}
+.entry-cal-import{border:1px solid rgba(251,191,36,.26);padding:2px 5px;color:#e9c979;text-decoration:none;font-size:6.8px;letter-spacing:.1em}
+.entry-cal-import:hover{color:#fff3c4;border-color:rgba(251,191,36,.6)}
+.entry-cal-import.is-loaded{border-color:rgba(251,191,36,.68);box-shadow:0 0 12px rgba(251,191,36,.12)}
+.entry-cfg-model-row{display:flex;align-items:center;gap:9px;margin:1px 0 13px;font-size:7px;letter-spacing:.14em;color:#597f8a}
+.entry-cfg-model-value{color:#bff6ff;border:1px solid rgba(103,232,249,.2);padding:3px 6px;background:rgba(34,211,238,.04);white-space:nowrap}
+.entry-cfg-key-link{margin-left:auto;color:#7ce4f4;text-decoration:none;border-bottom:1px solid rgba(103,232,249,.3);font-size:6.8px;letter-spacing:.13em;white-space:nowrap}
+.entry-cfg-key-link:hover{color:#fff}
+
+.uth-toggle{width:100%;margin-top:9px;justify-content:flex-start;gap:8px;padding:0 9px}
+.uth-toggle svg{flex:none}
+.uth-toggle-label{font-size:7.5px;letter-spacing:.15em;color:#c8f8ff;white-space:nowrap}
+.uth-toggle .u-key{margin-left:auto;font-size:6px;color:#456c77;border:1px solid rgba(103,232,249,.15);padding:2px 4px;flex:none}
+.uth-toggle.is-active{border-color:rgba(34,211,238,.6);background:rgba(6,24,33,.92);box-shadow:0 0 18px rgba(34,211,238,.09)}
+.uth-dots{display:flex;align-items:center;gap:3px;flex:none;margin-left:2px}
+.uth-dots i{width:5px;height:5px;border-radius:50%;background:#274b56;transition:background .25s,box-shadow .25s}
+.uth-dots i[data-state="running"]{background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulseDot 1s ease-in-out infinite}
+.uth-dots i[data-state="done"]{background:var(--green);box-shadow:0 0 7px var(--green)}
+.uth-dots i[data-state="cache"]{background:#67e8f9;box-shadow:0 0 7px rgba(103,232,249,.7)}
+.uth-dots i[data-state="fallback"]{background:var(--amber);box-shadow:0 0 7px var(--amber)}
+
+.uth-panel{position:absolute;top:92px;right:22px;bottom:120px;z-index:15;width:380px;display:flex;flex-direction:column;visibility:hidden;opacity:0;border-left:1px solid rgba(103,232,249,.38);overflow:hidden}
+.uth-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;padding:0 12px;border-bottom:1px solid rgba(103,232,249,.13);background:rgba(3,12,18,.6)}
+.uth-title{font-size:8px;letter-spacing:.16em;color:#c9f8ff;white-space:nowrap}
+.uth-title span{color:#3f6d77}
+.uth-head-right{display:flex;align-items:center;gap:7px}
+.uth-total{font-size:7px;letter-spacing:.08em;color:#7ee8a4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.uth-mode{font-size:6.4px;letter-spacing:.13em;padding:2px 5px;border:1px solid rgba(251,191,36,.4);color:#f5d68d;background:rgba(251,191,36,.06)}
+.uth-mode[data-mode="live"]{border-color:rgba(110,231,160,.4);color:#a7f3c5;background:rgba(110,231,160,.06)}
+.uth-head .icon-btn{width:23px;height:23px;border-radius:1px;border-color:rgba(103,232,249,.14)}
+.uth-sub{flex:none;display:flex;align-items:center;justify-content:space-between;height:25px;padding:0 13px;border-bottom:1px solid rgba(103,232,249,.08);font-size:6.5px;letter-spacing:.15em;color:#4f7d87}
+.uth-sub b{font-weight:400;color:#9adbe6;letter-spacing:.12em}
+.uth-sub i{font-style:normal;color:#4e7a84;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.uth-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:#134e5e transparent}
+.uth-body::-webkit-scrollbar{width:4px}.uth-body::-webkit-scrollbar-thumb{background:#134e5e}
+.uth-row{position:relative;display:grid;grid-template-columns:25px minmax(0,1fr) 7px;gap:9px;align-items:start;padding:9px 9px 9px 10px;border:1px solid rgba(103,232,249,.1);border-left:2px solid rgba(103,232,249,.2);background:rgba(34,211,238,.02);transition:background .25s,border-color .25s,box-shadow .25s}
+.uth-row[data-status="running"]{border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.06);box-shadow:0 0 18px rgba(34,211,238,.07),inset 0 0 14px rgba(34,211,238,.04)}
+.uth-row[data-status="done"]{border-left-color:rgba(110,231,160,.85);background:linear-gradient(90deg,rgba(110,231,160,.055),rgba(34,211,238,.02))}
+.uth-row[data-status="cache"]{border-left-color:rgba(103,232,249,.78);background:rgba(34,211,238,.04)}
+.uth-row[data-status="fallback"]{border-color:rgba(251,191,36,.24);border-left-color:rgba(251,191,36,.9);background:linear-gradient(90deg,rgba(251,191,36,.07),rgba(34,211,238,.015))}
+.uth-idx{font-size:8px;color:#47707a;letter-spacing:.04em;padding-top:1px}
+.uth-row[data-status="running"] .uth-idx,.uth-row[data-status="done"] .uth-idx,.uth-row[data-status="cache"] .uth-idx{color:#bdf6ff}
+.uth-row-main{min-width:0}
+.uth-row-top{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.uth-name{font-size:8px;letter-spacing:.15em;color:#dcfbff;font-weight:400;white-space:nowrap}
+.uth-pill{font-size:5.8px;letter-spacing:.13em;padding:2px 5px;border:1px solid rgba(103,232,249,.22);color:#6b98a2;background:rgba(34,211,238,.03);white-space:nowrap;transition:color .2s,border-color .2s}
+.uth-row[data-status="running"] .uth-pill{border-color:rgba(34,211,238,.55);color:#bff8ff}
+.uth-row[data-status="done"] .uth-pill{border-color:rgba(110,231,160,.45);color:#a7f3c5}
+.uth-row[data-status="cache"] .uth-pill{border-color:rgba(103,232,249,.45);color:#a6ecf7}
+.uth-row[data-status="fallback"] .uth-pill{border-color:rgba(251,191,36,.55);color:#ffe09a}
+.uth-ms{margin-left:auto;font-size:6.2px;letter-spacing:.06em;color:#4e7a84;font-variant-numeric:tabular-nums;white-space:nowrap}
+.uth-summary{margin:0;font-size:7.4px;line-height:1.5;color:#7fa2ab;font-weight:300;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:17px}
+.uth-row[data-status="done"] .uth-summary{color:#9fc7bf}
+.uth-row[data-status="cache"] .uth-summary{color:#8fbcc6}
+.uth-row[data-status="fallback"] .uth-summary{color:#c7a96a}
+.uth-dot{width:6px;height:6px;border-radius:50%;background:#274b56;margin-top:3px;transition:background .25s,box-shadow .25s}
+.uth-row[data-status="running"] .uth-dot{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.uth-row[data-status="done"] .uth-dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.uth-row[data-status="cache"] .uth-dot{background:#67e8f9;box-shadow:0 0 8px rgba(103,232,249,.8)}
+.uth-row[data-status="fallback"] .uth-dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.uth-foot{flex:none;padding:8px 13px;border-top:1px solid rgba(103,232,249,.1);font-size:6px;letter-spacing:.11em;color:#3f6671;background:rgba(0,4,7,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ===== PHASE 2 // TIMESTRIP + BRAIN LOAD + LOCAL SESSION ===== */
+#calTimestrip{position:absolute;left:430px;right:250px;bottom:22px;height:72px;z-index:13;display:flex;flex-direction:column;gap:5px;padding:6px 9px 7px;visibility:hidden;opacity:0}
+.ts-head{flex:none;display:flex;align-items:center;gap:8px;min-width:0;font-size:6.6px;letter-spacing:.13em;color:#6fa6b2;white-space:nowrap}
+.ts-title{color:#c9f8ff;overflow:hidden;text-overflow:ellipsis}
+.ts-legend{display:flex;align-items:center;gap:7px;margin-left:2px;color:#5f8d98}
+.ts-key{display:inline-block;width:4px;height:4px;border-radius:50%;margin-right:3px;vertical-align:1px}
+.ts-key.ts-busy{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+.ts-key.ts-focus{background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.ts-count{margin-left:auto;color:#8fd9e4;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ts-export{flex:none;height:17px;padding:0 6px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.05);color:#bff6ff;font-size:6px;letter-spacing:.1em;white-space:nowrap}
+.ts-export:hover:not(:disabled){border-color:rgba(34,211,238,.7);color:#fff}
+.ts-export:disabled{opacity:.35;cursor:default}
+.ts-body{position:relative;flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-height:0}
+.ts-day{position:relative;min-width:0;border:1px solid rgba(103,232,249,.09);background:rgba(0,7,11,.3);display:flex;flex-direction:column}
+.ts-day.is-today{border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.045)}
+.ts-day-label{flex:none;height:11px;line-height:11px;padding:0 3px;font-size:5.4px;letter-spacing:.05em;color:#5f8d98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid rgba(103,232,249,.07);font-variant-numeric:tabular-nums}
+.ts-day-label b{font-weight:400;color:#a9e6ef}
+.ts-day.is-today .ts-day-label b{color:#86f4ff}
+.ts-track{position:relative;flex:1;min-height:0;margin:2px 3px 3px}
+.ts-block{position:absolute;left:0;right:0;border-radius:1px;overflow:hidden;padding:1px 2px;font-size:4.9px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;text-overflow:ellipsis;min-height:3px}
+.ts-block.is-busy{background:rgba(251,191,36,.2);border-left:2px solid rgba(251,191,36,.8);color:#ffe6a3}
+.ts-block.is-focus{background:rgba(34,211,238,.2);border-left:2px solid rgba(34,211,238,.85);color:#c9fbff}
+.ts-overflow{position:absolute;right:1px;bottom:1px;padding:0 2px;font-size:4.9px;line-height:1.2;color:#9fd6e0;background:rgba(2,12,17,.9);border:1px solid rgba(103,232,249,.16);font-variant-numeric:tabular-nums}
+.ts-empty{position:absolute;left:0;right:0;bottom:0;padding:1px 4px;text-align:center;font-size:5.3px;letter-spacing:.08em;color:#4a7d88;background:rgba(2,12,17,.72);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-module{margin-top:9px;padding-top:8px;border-top:1px solid rgba(103,232,249,.12)}
+.bl-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:6.6px;letter-spacing:.16em;color:#5f8d98;white-space:nowrap}
+.bl-read{display:flex;align-items:center;gap:5px}
+.bl-value{font-size:7.6px;color:#bff6ff;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.bl-state{font-size:5.6px;letter-spacing:.11em;padding:1px 4px;border:1px solid rgba(110,231,160,.34);color:var(--green)}
+.bl-state[data-state="elevated"]{border-color:rgba(251,191,36,.42);color:var(--amber)}
+.bl-state[data-state="critical"]{border-color:rgba(251,113,133,.48);color:#fb7185}
+.bl-track{position:relative;height:6px;margin-top:5px;background:rgba(34,211,238,.07);border:1px solid rgba(103,232,249,.12);overflow:hidden}
+.bl-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#22d3ee,#fbbf24 58%,#fb7185);box-shadow:0 0 10px rgba(34,211,238,.35)}
+.entry-resume{border:1px solid rgba(103,232,249,.26);padding:2px 5px;color:#9ae9f5;text-decoration:none;font-size:6.8px;letter-spacing:.1em}
+.entry-resume:hover{color:#fff;border-color:rgba(103,232,249,.6)}
+.entry-resume[hidden]{display:none!important}
+.focus-btn{bottom:96px}
+.orbit-hint{bottom:164px}
+.inspector{bottom:96px}
+@media (max-width:1100px){#calTimestrip{left:410px;right:230px}.ts-title{display:none}}
+@media (max-width:700px){
+  .action-row.entry-actions{grid-template-columns:1fr}
+  .uth-panel{left:16px;right:16px;width:auto;top:84px;bottom:112px}
+}
 @media (max-width:1100px){.intro-main{gap:32px;padding-left:28px;padding-right:28px}.display-title{font-size:76px}.input-panel{min-width:0}.terminal{width:340px}.hud{width:330px}}
 @media (max-height:700px){.intro-main{padding-top:8px}.intro-lede{margin-top:12px}.process-strip{margin-top:16px}.signal-strip{margin-top:16px}#dumpInput{height:128px}.intro-header{height:58px}.intro-main{height:calc(100vh - 58px - 38px)}.intro-footer{height:38px}}
+</style>
+<style id="phase3-css">
+/* ===== PHASE 3 // HOW IT WORKS · BOOT VEIL · SOUND · MOBILE ===== */
+.how-btn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border:1px solid rgba(103,232,249,.24);background:rgba(4,15,22,.55);color:#bdf6ff;font-size:8px;letter-spacing:.14em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.how-btn:hover{border-color:rgba(103,232,249,.72);color:#fff;background:rgba(8,30,40,.88)}
+.how-btn svg{width:12px;height:12px;color:var(--cyan);flex:none}
+.how-btn-short{display:none}
+.sound-btn .snd-slash{display:none}
+.sound-btn.is-muted .snd-wave{display:none}
+.sound-btn.is-muted .snd-slash{display:inline}
+.sound-btn.is-muted{color:#7d8f96;border-color:rgba(125,152,160,.3)}
+.sound-btn.is-muted:hover{color:#ffb7bd;border-color:rgba(255,77,94,.5)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid rgba(154,246,255,.85);outline-offset:2px}
+
+/* HOW IT WORKS overlay */
+.how-overlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,rgba(2,10,14,.72),rgba(0,2,4,.9));backdrop-filter:blur(10px);visibility:hidden;opacity:0;pointer-events:none}
+.how-overlay.is-open{visibility:visible;opacity:1;pointer-events:auto}
+.how-card{position:relative;width:min(790px,94vw);max-height:88vh;overflow-y:auto;overscroll-behavior:contain;padding:20px 22px 0;border:1px solid rgba(103,232,249,.3);border-left:2px solid rgba(34,211,238,.72);background:linear-gradient(155deg,rgba(6,22,30,.97),rgba(1,7,11,.985));box-shadow:0 40px 120px rgba(0,0,0,.82),0 0 70px rgba(34,211,238,.09),inset 0 1px 0 rgba(255,255,255,.04);clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));scrollbar-width:thin;scrollbar-color:#134e5e transparent}
+.how-card::-webkit-scrollbar{width:5px}
+.how-card::-webkit-scrollbar-thumb{background:#134e5e}
+.how-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.how-kicker{display:flex;align-items:center;gap:9px;font-size:7px;letter-spacing:.2em;color:#6fb3c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how-kicker .how-badge{font-size:6px;letter-spacing:.14em;color:#04191f;background:var(--cyan);padding:2px 5px;font-weight:600}
+.how-head .icon-btn{width:27px;height:27px;border-radius:1px;flex:none}
+.how-title{margin:0 0 15px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:clamp(17px,2.1vw,23px);line-height:1.25;letter-spacing:.02em;color:#effeff;text-shadow:0 0 26px rgba(34,211,238,.16)}
+.how-steps{display:grid;grid-template-columns:1fr 1fr;gap:9px 13px;margin:0 0 14px;padding:0;list-style:none}
+.how-steps li{display:flex;gap:9px;padding:9px 10px;border:1px solid rgba(103,232,249,.1);border-left:2px solid rgba(34,211,238,.4);background:rgba(34,211,238,.025)}
+.hs-num{font-size:9px;color:var(--cyan);letter-spacing:.04em;padding-top:1px}
+.how-steps b{display:block;font-size:7.5px;letter-spacing:.14em;color:#d8fbff;margin-bottom:4px}
+.how-steps p{margin:0;font-size:9px;line-height:1.55;color:#88a9b2;font-weight:300}
+.how-agents{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.how-agent{padding:8px 9px;border:1px solid rgba(167,139,250,.18);border-top:2px solid rgba(167,139,250,.5);background:linear-gradient(180deg,rgba(167,139,250,.06),rgba(34,211,238,.015))}
+.how-agent span{display:block;font-size:6px;color:#8f7bd8;letter-spacing:.16em;margin-bottom:3px}
+.how-agent b{display:block;font-size:7px;letter-spacing:.11em;color:#dcf9ff;margin-bottom:3px}
+.how-agent p{margin:0;font-size:7.5px;line-height:1.45;color:#7f9aa5;font-weight:300}
+.how-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.how-note{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid rgba(110,231,160,.14);background:rgba(110,231,160,.03)}
+.how-note b{font-size:6.4px;letter-spacing:.17em;color:#8fe0ae}
+.how-note span{font-size:7.5px;line-height:1.5;color:#6f9682}
+.how-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 -22px;padding:10px 22px;border-top:1px solid rgba(103,232,249,.12);background:rgba(0,4,7,.45)}
+.how-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:7px;letter-spacing:.1em;color:#5d8792}
+.how-keys kbd{font-family:inherit;font-size:6.5px;color:#c9f8ff;border:1px solid rgba(103,232,249,.22);padding:2px 4px}
+.how-credit{font-size:6.5px;letter-spacing:.14em;color:#4c7a84}
+.how-credit b{font-weight:500;color:#9cebf7}
+
+/* BOOT VEIL */
+.intro-boot-veil{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:#000;overflow:hidden}
+.intro-boot-veil:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(180,250,255,.05) 0,rgba(180,250,255,.05) 1px,transparent 1px,transparent 4px)}
+.bv-mark{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(28px,5.4vw,44px);letter-spacing:.5em;padding-left:.5em;color:#e2fdff;text-shadow:0 0 34px rgba(34,211,238,.55)}
+.bv-sub{font-size:7.5px;letter-spacing:.34em;color:#4e8390}
+.bv-bar{position:relative;width:min(250px,54vw);height:2px;background:rgba(103,232,249,.14);overflow:hidden}
+.bv-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(34,211,238,0),#9af6ff);box-shadow:0 0 12px rgba(154,246,255,.8)}
+.bv-scan{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(190,252,255,.95),transparent);box-shadow:0 0 22px rgba(154,246,255,.85);opacity:0}
+
+@media (max-width:720px){
+  .intro-header{height:54px;padding:0 14px}
+  .brand span{display:none}
+  .intro-head-right{gap:8px}
+  .intro-head-right .status-chip:not(.entry-mode){display:none}
+  .status-chip{font-size:8px;letter-spacing:.1em}
+  .intro-main{display:flex;flex-direction:column;gap:16px;height:calc(100vh - 54px - 38px);max-width:none;padding:16px 14px 20px;overflow-y:auto;align-items:stretch}
+  .intro-left{width:100%}
+  .eyebrow{font-size:8px;margin-bottom:9px}
+  .display-title{font-size:clamp(44px,15vw,64px);letter-spacing:.03em}
+  .title-wrap{margin-bottom:4px}
+  .subtitle{font-size:8.5px;letter-spacing:.28em;margin-top:10px;white-space:normal}
+  .intro-lede{max-width:none;margin-top:11px;font-size:11px;line-height:1.65}
+  .process-strip,.signal-strip{display:none}
+  .input-panel{width:100%}
+  #dumpInput{height:126px}
+  .action-row.entry-actions{grid-template-columns:1fr}
+  .intro-footer{height:38px;padding:0 14px;font-size:7px}
+  .intro-footer span:last-child{display:none}
+  .how-btn{height:28px;padding:0 8px}
+  .how-card{width:min(94vw,560px);max-height:86vh;padding:16px 16px 0}
+  .how-foot{margin:0 -16px;padding:9px 16px}
+  .how-steps{grid-template-columns:1fr}
+  .how-agents{grid-template-columns:1fr 1fr}
+
+  .map-controls{top:10px;right:10px;left:10px;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+  .map-controls .hud-btn{height:36px;padding:0 9px;font-size:7.5px;letter-spacing:.1em}
+  .map-controls .mode-badge{height:36px;padding:0 9px;font-size:7.5px}
+  .map-controls .icon-btn{width:36px;height:36px;border-radius:2px}
+  .hud{top:54px;left:10px;right:10px;width:auto;padding:10px 12px 9px}
+  #clock{font-size:21px}
+  .hud-metrics{margin-top:8px;padding-top:7px}
+  .hud-stat .v{font-size:12px}
+  .top5-row:nth-child(n+4){display:none}
+  .priority-toggle{height:36px}
+  .uth-toggle{height:36px;margin-top:7px}
+  .source-tag{display:none}
+  .terminal{display:none}
+  .legend{display:none}
+  .orbit-hint{display:none}
+  #calTimestrip{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:64px;padding:5px 7px 6px;gap:4px}
+  .ts-body{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .ts-body::-webkit-scrollbar{display:none}
+  .ts-day{flex:0 0 48px;min-width:48px}
+  .ts-legend{display:none}
+  .ts-title{font-size:6px}
+  .ts-export{height:24px}
+  .focus-btn{bottom:calc(80px + env(safe-area-inset-bottom,0px));min-width:0;width:calc(100% - 20px);height:46px}
+  .focus-key{display:none}
+  .inspector{top:56px;left:10px;right:10px;bottom:calc(132px + env(safe-area-inset-bottom,0px));width:auto}
+  .uth-panel{left:10px;right:10px;width:auto;top:56px;bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+  .insight-banner{width:calc(100vw - 24px);padding:18px 16px 16px}
+}
+@media (max-width:480px){
+  .display-title{font-size:clamp(40px,15vw,58px)}
+  .intro-lede{display:none}
+  .how-btn-full{display:none}
+  .how-btn-short{display:inline}
+  .entry-cal-tools{gap:6px;flex-wrap:wrap}
+  .calendar-tools{flex-wrap:wrap;gap:6px}
+  .brand{font-size:9px;letter-spacing:.18em}
+  #dumpInput{height:112px}
+  .hud{top:52px}
+  .hud-clock-row .agent-online{display:none}
+  .top5-row:nth-child(n+3){display:none}
+  .ts-day{flex-basis:44px;min-width:44px}
+  .how-card{width:calc(100vw - 16px);padding:14px 13px 0}
+  .how-foot{margin:0 -13px;padding:8px 13px}
+  .how-agents{grid-template-columns:1fr}
+  .how-meta{grid-template-columns:1fr}
+  .how-kicker{font-size:6.2px;letter-spacing:.12em}
+  .how-credit{font-size:6px}
+}
+@media (prefers-reduced-motion: reduce){
+  .intro-boot-veil{display:none!important}
+  .blink-text,.live-dot,.calendar-chip,.focus-btn.ready{animation:none!important}
+  .scanlines{opacity:.1}
+}
 </style>
 </head>
 <body>
@@ -356,6 +602,12 @@ button{cursor:pointer}
 <div id="app">
   <!-- ================= INTRO ================= -->
   <section id="intro" aria-label="SYNAPSE introduction">
+    <div class="intro-boot-veil" id="bootVeil" aria-hidden="true">
+      <span class="bv-scan" aria-hidden="true"></span>
+      <div class="bv-mark">SYNAPSE</div>
+      <div class="bv-sub">BOOTING COGNITION CORE // LOCAL</div>
+      <div class="bv-bar"><i></i></div>
+    </div>
     <div id="vanta-bg"></div>
     <div class="intro-atmo"></div>
     <div class="intro-grid"></div>
@@ -368,8 +620,16 @@ button{cursor:pointer}
         <b>SYNAPSE</b><span>// NEURAL SYSTEMS</span>
       </div>
       <div class="intro-head-right">
+        <div class="status-chip entry-mode" id="introModeBadge" data-mode="demo" title="No key · offline demo cache ready"><i class="live-dot"></i><span id="introModeBadgeText">DEMO</span></div>
         <div class="status-chip"><i class="live-dot"></i> CORE STANDBY</div>
         <div class="status-chip">SECURE CHANNEL // 047</div>
+        <button class="how-btn" id="howBtn" type="button" aria-label="How it works">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17h.01"/></svg>
+          <span class="how-btn-full">HOW IT WORKS</span><span class="how-btn-short">HOW</span>
+        </button>
+        <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="true" title="Sound on">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9.4h3.1L11.8 5.6v12.8L7.1 14.6H4z"/><path class="snd-wave" d="M15 9a4.6 4.6 0 0 1 0 6M17.6 6.6a8.2 8.2 0 0 1 0 10.8"/><path class="snd-slash" d="M15.4 9.2l5 5.6M20.4 9.2l-5 5.6"/></svg>
+        </button>
         <button class="icon-btn" id="introSettings" aria-label="Open AI settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-1.9 1.9-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V22h-2.68v-.09A1.7 1.7 0 0 0 11.2 20.4a1.7 1.7 0 0 0-1.87.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.77 17a1.7 1.7 0 0 0-1.56-1.03H6v-2.68h.1A1.7 1.7 0 0 0 7.66 12.2a1.7 1.7 0 0 0-.34-1.87l-.06-.06 1.9-1.9.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1.03-1.56V7h2.68v.1A1.7 1.7 0 0 0 15.8 8.7a1.7 1.7 0 0 0 1.87-.34l.06-.06 1.9 1.9-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.56 1.03H21v2.68h-.1A1.7 1.7 0 0 0 19.4 15Z"/></svg>
         </button>
@@ -413,18 +673,21 @@ button{cursor:pointer}
             <textarea id="dumpInput" spellcheck="false" aria-label="Your brain dump"></textarea>
           </div>
           <div class="input-foot"><span id="charCount">000 CHARS // 00 LOOPS</span><span class="secure">◈ ENCRYPTED LOCALLY</span></div>
-          <div class="action-row">
+          <div class="action-row entry-actions">
             <button class="init-btn" id="initBtn" type="button">
               <span class="btn-sheen" id="btnSheen"></span>
-              <span class="btn-content"><span class="shiny-text btn-label" id="initLabel">INITIALIZE MAPPING</span><span class="btn-arrow" id="btnArrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              <span class="btn-content"><span class="shiny-text btn-label" id="initLabel">MAP MY BRAIN</span><span class="btn-arrow" id="btnArrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
             </button>
-            <button class="cal-btn" id="importCalBtn" type="button" aria-label="Import a Google Calendar ICS file">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3.5v4M16 3.5v4M8 13h2M12 13h2M16 13h.1M8 16.5h2M12 16.5h2"/></svg>
-              <span>IMPORT<br>CALENDAR</span>
+            <button class="init-btn entry-demo-btn" id="demoBtn" type="button" aria-label="Run the offline demo with cached data">
+              <span class="btn-content"><span class="btn-label">TRY THE DEMO</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5.5v13l11-6.5z"/></svg></span></span>
             </button>
           </div>
           <div class="calendar-tools">
-            <button class="cal-link" id="sampleCalBtn" type="button">USE SAMPLE CALENDAR</button>
+            <span class="entry-cal-tools">
+              <button class="cal-link entry-cal-import" id="importCalBtn" type="button" aria-label="Import a Google Calendar ICS file">IMPORT .ICS</button>
+              <button class="cal-link" id="sampleCalBtn" type="button">USE SAMPLE CALENDAR</button>
+              <button class="cal-link entry-resume" id="resumeBtn" type="button" hidden>RESUME LAST MAP</button>
+            </span>
             <div class="calendar-chip" id="calendarChip" role="status" aria-live="polite"><i></i><span><b id="calendarCount">0</b><span id="calendarWord"> events imported from Google Calendar</span></span></div>
           </div>
           <input type="file" id="icsInput" accept=".ics,text/calendar,application/ics" hidden>
@@ -461,6 +724,10 @@ button{cursor:pointer}
         <div class="hud-stat"><span class="k">LINKS</span><span class="v" id="linkCount">00</span></div>
         <div class="hud-stat"><span class="k">INTEGRITY</span><span class="v">98<small>.4%</small></span></div>
       </div>
+      <div class="bl-module" id="brainLoadModule">
+        <div class="bl-head"><span>BRAIN LOAD</span><span class="bl-read"><span class="bl-value" id="brainLoadValue">0.0</span><span class="bl-state" id="brainLoadState" data-state="nominal">NOMINAL</span></span></div>
+        <div class="bl-track"><div class="bl-fill" id="brainLoadFill"></div></div>
+      </div>
       <div class="priority-module">
         <button class="priority-toggle" id="priorityBtn" type="button" aria-pressed="false" disabled>
           <span class="p-switch"><i></i></span>
@@ -472,10 +739,23 @@ button{cursor:pointer}
           <div class="top5-list" id="top5List"></div>
         </div>
       </div>
+      <button class="hud-btn uth-toggle" id="uthBtn" type="button" aria-pressed="false" aria-controls="uthPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5"/></svg>
+        <span class="uth-toggle-label">UNDER THE HOOD</span>
+        <span class="uth-dots" aria-hidden="true"><i data-stage="extractor" data-state="idle"></i><i data-stage="linker" data-state="idle"></i><i data-stage="prioritizer" data-state="idle"></i><i data-stage="planner" data-state="idle"></i></span>
+        <span class="u-key">U</span>
+      </button>
     </aside>
 
     <div class="map-controls" id="mapControls">
-      <div class="mode-badge" id="modeBadge" data-mode="cached"><i></i><span id="modeBadgeText">CACHED</span></div>
+      <div class="mode-badge" id="modeBadge" data-mode="demo" title="Demo mode · cached neural sample"><i></i><span id="modeBadgeText">DEMO</span></div>
+      <button class="hud-btn how-btn-map" id="howBtnMap" type="button" aria-label="How it works">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17h.01"/></svg>
+        HOW
+      </button>
+      <button class="icon-btn sound-btn" id="soundBtnMap" type="button" aria-label="Mute sound" aria-pressed="true" title="Sound on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9.4h3.1L11.8 5.6v12.8L7.1 14.6H4z"/><path class="snd-wave" d="M15 9a4.6 4.6 0 0 1 0 6M17.6 6.6a8.2 8.2 0 0 1 0 10.8"/><path class="snd-slash" d="M15.4 9.2l5 5.6M20.4 9.2l-5 5.6"/></svg>
+      </button>
       <button class="icon-btn" id="mapSettings" aria-label="Open AI settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-1.9 1.9-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V22h-2.68v-.09A1.7 1.7 0 0 0 11.2 20.4a1.7 1.7 0 0 0-1.87.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.77 17a1.7 1.7 0 0 0-1.56-1.03H6v-2.68h.1A1.7 1.7 0 0 0 7.66 12.2a1.7 1.7 0 0 0-.34-1.87l-.06-.06 1.9-1.9.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1.03-1.56V7h2.68v.1A1.7 1.7 0 0 0 15.8 8.7a1.7 1.7 0 0 0 1.87-.34l.06-.06 1.9 1.9-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.56 1.03H21v2.68h-.1A1.7 1.7 0 0 0 19.4 15Z"/></svg>
       </button>
@@ -501,11 +781,57 @@ button{cursor:pointer}
       <div class="li"><i style="color:#fbbf24;background:#fbbf24"></i>DEADLINE</div>
     </div>
 
+    <section class="glass" id="calTimestrip" aria-label="Calendar and focus plan timestrip" aria-hidden="true">
+      <div class="ts-head">
+        <span class="ts-title">CALENDAR // NEXT 7 DAYS</span>
+        <span class="ts-legend"><span><i class="ts-key ts-busy"></i>BUSY</span><span><i class="ts-key ts-focus"></i>FOCUS</span></span>
+        <span class="ts-count" id="tsCount">FOCUS 00 · BUSY 00</span>
+        <button class="ts-export" id="exportPlanBtn" type="button" disabled>EXPORT .ICS</button>
+      </div>
+      <div class="ts-body" id="timestripBody"></div>
+    </section>
+
     <button class="focus-btn" id="focusBtn" disabled>
       <span class="focus-icon">◎</span>
       <span class="focus-copy"><span id="focusLabel">FOCUS PATH</span><span id="focusSub">AUTO SEQUENCE</span></span>
       <span class="focus-key">F</span>
     </button>
+
+    <aside class="glass uth-panel" id="uthPanel" aria-hidden="true" aria-label="Agent pipeline details">
+      <span class="panel-corners"><i></i><i></i><i></i><i></i></span>
+      <div class="uth-head">
+        <div class="uth-title">AGENT PIPELINE <span>// 4 STAGES</span></div>
+        <div class="uth-head-right">
+          <span class="uth-total" id="uthTotal">—</span>
+          <span class="uth-mode" id="uthMode" data-mode="demo">DEMO</span>
+          <button class="icon-btn" id="uthClose" aria-label="Close pipeline details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="uth-sub"><b>GEMINI 2.0 FLASH</b><i id="uthClock">IDLE</i></div>
+      <div class="uth-body" id="uthBody">
+        <div class="uth-row" data-stage="extractor" data-status="queued">
+          <span class="uth-idx">01</span>
+          <div class="uth-row-main"><div class="uth-row-top"><span class="uth-name">EXTRACTOR</span><span class="uth-pill">QUEUED</span><span class="uth-ms">—</span></div><p class="uth-summary">Awaiting brain dump.</p></div>
+          <span class="uth-dot"></span>
+        </div>
+        <div class="uth-row" data-stage="linker" data-status="queued">
+          <span class="uth-idx">02</span>
+          <div class="uth-row-main"><div class="uth-row-top"><span class="uth-name">LINKER</span><span class="uth-pill">QUEUED</span><span class="uth-ms">—</span></div><p class="uth-summary">Awaiting extracted nodes.</p></div>
+          <span class="uth-dot"></span>
+        </div>
+        <div class="uth-row" data-stage="prioritizer" data-status="queued">
+          <span class="uth-idx">03</span>
+          <div class="uth-row-main"><div class="uth-row-top"><span class="uth-name">PRIORITIZER</span><span class="uth-pill">QUEUED</span><span class="uth-ms">—</span></div><p class="uth-summary">Awaiting dependency graph.</p></div>
+          <span class="uth-dot"></span>
+        </div>
+        <div class="uth-row" data-stage="planner" data-status="queued">
+          <span class="uth-idx">04</span>
+          <div class="uth-row-main"><div class="uth-row-top"><span class="uth-name">PLANNER</span><span class="uth-pill">QUEUED</span><span class="uth-ms">—</span></div><p class="uth-summary">Awaiting ranked priorities.</p></div>
+          <span class="uth-dot"></span>
+        </div>
+      </div>
+      <div class="uth-foot">1 RETRY PER STAGE · CACHED FALLBACK GUARANTEED</div>
+    </aside>
 
     <aside class="glass inspector" id="inspector" aria-hidden="true">
       <div class="inspector-head">
@@ -532,6 +858,38 @@ button{cursor:pointer}
     </div>
   </section>
 
+  <!-- ================= HOW IT WORKS ================= -->
+  <div class="how-overlay" id="howOverlay" aria-hidden="true">
+    <div class="how-card" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <span class="panel-corners"><i></i><i></i><i></i><i></i></span>
+      <div class="how-head">
+        <div class="how-kicker"><span class="how-badge">SYS</span> HOW SYNAPSE THINKS // 20-SECOND BRIEF</div>
+        <button class="icon-btn" id="howClose" type="button" aria-label="Close how it works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 class="how-title" id="howTitle">From brain dump to a plan you can actually run.</h2>
+      <ol class="how-steps">
+        <li><span class="hs-num">01</span><div><b>DUMP OR DEMO</b><p>Paste an unstructured brain dump, or press TRY THE DEMO for the cached sample — no key, fully offline.</p></div></li>
+        <li><span class="hs-num">02</span><div><b>FOUR AGENTS EXTRACT</b><p>Each stage is one strict-JSON Gemini call with a retry; any failure falls back to cache so a map always renders.</p></div></li>
+        <li><span class="hs-num">03</span><div><b>THE MAP ENCODES MEANING</b><p>Color = thread type. Ring and size = priority. Red halo = do now. Click a node for summary, deadline and action plan.</p></div></li>
+        <li><span class="hs-num">04</span><div><b>EXECUTE, THEN DRAIN</b><p>EXECUTE drafts step one. Checking every step or MARK DONE closes the node and drains BRAIN LOAD.</p></div></li>
+      </ol>
+      <div class="how-agents">
+        <div class="how-agent"><span>01</span><b>EXTRACTOR</b><p>Pulls threads into typed nodes with urgency, deadline and a next action.</p></div>
+        <div class="how-agent"><span>02</span><b>LINKER</b><p>Builds dependency edges: what blocks, feeds or enables what.</p></div>
+        <div class="how-agent"><span>03</span><b>PRIORITIZER</b><p>Scores urgency × impact plus how many threads each node unblocks.</p></div>
+        <div class="how-agent"><span>04</span><b>PLANNER</b><p>Orders the focus path and slots tasks into free calendar time.</p></div>
+      </div>
+      <div class="how-meta">
+        <div class="how-note"><b>LIVE / DEMO BADGE</b><span>Always visible. Demo data is cached and labeled — never disguised as live AI output.</span></div>
+        <div class="how-note"><b>YOUR KEY STAYS LOCAL</b><span>The Gemini key lives in this browser's localStorage and is sent only to Google's API.</span></div>
+      </div>
+      <div class="how-foot">
+        <span class="how-keys"><kbd>P</kbd> priority <kbd>F</kbd> focus <kbd>U</kbd> under the hood <kbd>ESC</kbd> close</span>
+        <span class="how-credit">BUILT WITH <b>QODER</b> BY SYNAPSE STUDIO</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= SETTINGS ================= -->
   <div class="modal-overlay" id="settingsOverlay" aria-hidden="true">
     <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -542,11 +900,10 @@ button{cursor:pointer}
       </div>
       <form id="settingsForm">
         <div class="modal-body">
-          <p class="modal-desc">Connect an OpenAI-compatible chat completions endpoint for live inference. Leave blank to run the guaranteed local cache.</p>
-          <div class="field"><label for="cfgBase">BASE URL</label><input id="cfgBase" autocomplete="off" placeholder="https://api.openai.com/v1"></div>
-          <div class="field"><label for="cfgKey">API KEY</label><input id="cfgKey" type="password" autocomplete="off" placeholder="sk-..."><div class="hint">Stored only in localStorage on this device.</div></div>
-          <div class="field"><label for="cfgModel">MODEL</label><input id="cfgModel" autocomplete="off" placeholder="gpt-4o-mini"></div>
-          <div class="security-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Without a key, SYNAPSE uses its cached neural map for the sample dump and a local analyzer for any custom text.</span></div>
+          <p class="modal-desc">Connect Google Gemini to run the live 4-agent pipeline. Your key is stored only in this browser's localStorage and is sent only to Google's API. With no key, the offline demo cache runs.</p>
+          <div class="field"><label for="cfgKey">GEMINI API KEY</label><input id="cfgKey" type="password" autocomplete="off" placeholder="AIza..." spellcheck="false"><div class="hint">Stored only in localStorage on this device — never in code, logs, or URLs.</div></div>
+          <div class="entry-cfg-model-row"><span>MODEL</span><span class="entry-cfg-model-value">GEMINI 2.0 FLASH</span><a class="entry-cfg-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">GET A KEY ↗</a></div>
+          <div class="security-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>With no key there are zero network calls: the cached neural map, sample calendar, and per-node plans all run fully offline.</span></div>
         </div>
         <div class="modal-foot">
           <button type="button" class="ghost-btn" id="settingsReset">RESET FIELDS</button>
@@ -570,7 +927,9 @@ button{cursor:pointer}
 'use strict';
 
 /* ============================== CONFIG ============================== */
-const CONFIG = { baseURL: 'https://api.openai.com/v1', apiKey: '', model: 'gpt-4o-mini' };
+const GEMINI_MODEL = 'gemini-2.0-flash';
+const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+const CONFIG = { apiKey: '', model: 'gemini-2.0-flash' };
 const CONFIG_KEY = 'synapse.config.v1';
 
 const SAMPLE_DUMP = `cs 61b project due friday — still need edge cases
@@ -813,15 +1172,16 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const idOf = e => typeof e === 'object' && e ? e.id : e;
 
 const state = {
-  mapData:null, mode:'cached', mapActive:false, initBusy:false,
+  mapData:null, mode:'demo', mapActive:false, initBusy:false,
   graphReady:false, growthComplete:false, focusRunning:false, insightOpen:false,
   selectedNodeId:null, neighborIds:new Set(), focusRevealed:new Set(),
   focusIndex:new Map(), focusPath:[], revealedIds:new Set(),
-  growthToken:0, terminalToken:0, focusToken:0, vanta:null,
+  growthToken:0, terminalToken:0, focusToken:0, runToken:0, vanta:null,
   selectedNodeObj:null, pulse:null, inspectorOpen:false, currentInput:'',
   planCache:new Map(), planRequests:new Map(), planLoadToken:0, completingNodeId:null,
   importedCalendarEvents:[], calendarLines:[], calendarSource:'',
-  priorityView:false, priorityGroup:null, priorityRings:[]
+  schedule:[], brainLoadPeak:0, restoringSession:false,
+  priorityView:false, priorityGroup:null, priorityRings:[], uthOpen:false, pipelineAbort:null
 };
 let graph = null;
 let inspectorLenis = null;
@@ -832,6 +1192,8 @@ let toastTimer = null;
 let settingsOpen = false;
 let draftTypingTween = null;
 let calendarCountTween = null;
+let brainLoadNumTween = null;
+let uthTypeTweens = [];
 
 const introEl = $('#intro'), mapEl = $('#map'), graphEl = $('#graph'), dumpInput = $('#dumpInput');
 const initBtn = $('#initBtn'), initLabel = $('#initLabel'), coreStatus = $('#coreStatus');
@@ -842,18 +1204,22 @@ const terminalBody = $('#terminalBody'), focusBtn = $('#focusBtn'), focusLabel =
 const inspector = $('#inspector'), inspectorScroll = $('#inspectorScroll'), inspectorContent = $('#inspectorContent');
 const insightLayer = $('#insightLayer'), insightBanner = $('#insightBanner');
 const settingsOverlay = $('#settingsOverlay');
+const uthPanel = $('#uthPanel'), uthBtn = $('#uthBtn');
+const calTimestrip = $('#calTimestrip'), timestripBody = $('#timestripBody');
+const tsCount = $('#tsCount'), exportPlanBtn = $('#exportPlanBtn');
+const brainLoadValue = $('#brainLoadValue'), brainLoadFill = $('#brainLoadFill'), brainLoadState = $('#brainLoadState');
+const resumeBtn = $('#resumeBtn');
 
 /* ============================== CONFIG STORAGE ============================== */
 function loadConfig(){
   try{
     const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
-    if (typeof saved.baseURL === 'string') CONFIG.baseURL = saved.baseURL;
     if (typeof saved.apiKey === 'string') CONFIG.apiKey = saved.apiKey;
-    if (typeof saved.model === 'string') CONFIG.model = saved.model;
   }catch(e){/* local-only fallback */}
+  CONFIG.model = GEMINI_MODEL;
 }
 function persistConfig(){
-  try{ localStorage.setItem(CONFIG_KEY, JSON.stringify(CONFIG)); }catch(e){}
+  try{ localStorage.setItem(CONFIG_KEY, JSON.stringify({apiKey:CONFIG.apiKey, model:CONFIG.model})); }catch(e){}
 }
 
 /* ============================== INTRO FX ============================== */
@@ -866,7 +1232,7 @@ function decryptText(el, duration=1.75, delay=.25){
   el.setAttribute('aria-label', final);
   el.textContent = scramble(final);
   const p = {v:0};
-  gsap.to(p, {
+  const tween = gsap.to(p, {
     v:1, duration, delay, ease:'none',
     onUpdate(){
       const resolved = Math.floor(p.v * final.length);
@@ -876,10 +1242,43 @@ function decryptText(el, duration=1.75, delay=.25){
       }
       el.textContent = out;
     },
-    onComplete(){ el.textContent = final; }
+    onComplete(){ el.textContent = final; el.__decryptTween = null; }
   });
+  el.__decryptTween = tween;
+  return tween;
+}
+const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let introTL = null, introDone = false, introSkipKey = null, introSkipClick = null;
+function settleIntro(){
+  gsap.set(['#introHeader','.intro-footer','#eyebrow','.subtitle','.intro-lede','.process-strip','.signal-strip'], {autoAlpha:1, x:0, y:0});
+  gsap.set('#inputPanel', {autoAlpha:1, x:0, y:0});
+  gsap.set('#inputPanel .input-head, #inputPanel .input-label-row, #inputPanel .textarea-shell, #inputPanel .input-foot, #inputPanel .action-row, #inputPanel .calendar-tools, #inputPanel .input-caption, #howBtn, #soundBtn', {autoAlpha:1, y:0});
+  const title = $('#decryptTitle');
+  if (title){
+    if (title.__decryptTween){ title.__decryptTween.kill(); title.__decryptTween = null; }
+    title.textContent = title.dataset.text || 'SYNAPSE';
+  }
+}
+function hideBootVeil(fast){
+  const veil = $('#bootVeil');
+  if (!veil) return;
+  gsap.killTweensOf(veil);
+  gsap.to(veil, {autoAlpha:0, duration: fast ? .24 : .45, ease:'power2.in', onComplete(){ veil.style.display = 'none'; }});
+}
+function endIntroSkipWindow(){
+  if (introSkipKey){ document.removeEventListener('keydown', introSkipKey, true); introSkipKey = null; }
+  if (introSkipClick){ document.removeEventListener('pointerdown', introSkipClick, true); introSkipClick = null; }
+}
+function skipIntro(){
+  if (introDone) return;
+  introDone = true;
+  endIntroSkipWindow();
+  if (introTL){ introTL.kill(); introTL = null; }
+  settleIntro();
+  hideBootVeil(true);
 }
 function initShiny(){
+  if (prefersReducedMotion()) return;
   $$('.shiny-text').forEach(el => {
     gsap.fromTo(el, {backgroundPosition:'180% 0%'}, {backgroundPosition:'-120% 0%', duration:3.1, repeat:-1, repeatDelay:1.1, ease:'none'});
   });
@@ -902,22 +1301,56 @@ function destroyVanta(){
   state.vanta = null;
 }
 function startIntroAnimation(){
+  const veil = $('#bootVeil');
+  const reduce = prefersReducedMotion();
+  if (reduce){
+    introDone = true;
+    if (veil) veil.style.display = 'none';
+    settleIntro();
+    return;
+  }
   gsap.set([$('#eyebrow'), $('.subtitle'), $('.intro-lede'), $('.process-strip'), $('.signal-strip')], {autoAlpha:0, y:12});
-  gsap.set('#inputPanel', {autoAlpha:0, x:28});
-  gsap.set(['#introHeader','.intro-footer'], {autoAlpha:0});
-  const tl = gsap.timeline({defaults:{ease:'power3.out'}});
-  tl.to('#introHeader', {autoAlpha:1, duration:.7}, .08)
-    .to('.intro-footer', {autoAlpha:1, duration:.6}, .2)
-    .to('#eyebrow', {autoAlpha:1, y:0, duration:.5}, .32)
-    .fromTo('#decryptTitle', {autoAlpha:0, y:18}, {autoAlpha:1, y:0, duration:.65}, .38)
-    .add(() => decryptText($('#decryptTitle'), 1.55, .15), .48)
-    .to('.subtitle', {autoAlpha:1, y:0, duration:.5}, .72)
-    .to('.intro-lede', {autoAlpha:1, y:0, duration:.55}, .86)
-    .to('.process-strip', {autoAlpha:1, y:0, duration:.45}, 1.02)
-    .to('.signal-strip', {autoAlpha:1, y:0, duration:.45}, 1.1)
-    .to('#inputPanel', {autoAlpha:1, x:0, duration:.75}, .7)
-    .fromTo('.input-head, .input-label-row, .textarea-shell, .input-foot, .action-row, .cal-btn, .calendar-tools, .input-caption', {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:.4, stagger:.055}, 1.0);
+  gsap.set('#inputPanel', {autoAlpha:0, y:34});
+  gsap.set(['#introHeader', '.intro-footer'], {autoAlpha:0});
+  gsap.set('#inputPanel .input-head, #inputPanel .input-label-row, #inputPanel .textarea-shell, #inputPanel .input-foot, #inputPanel .action-row, #inputPanel .calendar-tools, #inputPanel .input-caption', {autoAlpha:0, y:10});
+  if (veil){
+    veil.style.display = 'flex';
+    gsap.set(veil, {autoAlpha:1, yPercent:0});
+    gsap.set('.bv-bar i', {width:'0%'});
+    gsap.set('.bv-scan', {opacity:0});
+  }
+  introTL = gsap.timeline({defaults:{ease:'power3.out'}, onComplete(){
+    introDone = true;
+    endIntroSkipWindow();
+    if (veil) veil.style.display = 'none';
+  }});
+  if (veil){
+    introTL.fromTo('.bv-mark', {autoAlpha:0, letterSpacing:'.62em'}, {autoAlpha:1, letterSpacing:'.5em', duration:.55, ease:'power2.out'}, 0)
+      .fromTo('.bv-sub', {autoAlpha:0}, {autoAlpha:1, duration:.4}, .16)
+      .to('.bv-bar i', {width:'100%', duration:.66, ease:'power1.inOut'}, .1)
+      .to('.bv-scan', {opacity:1, duration:.14}, .5)
+      .to('#bootVeil', {yPercent:-100, duration:.85, ease:'power4.inOut'}, .62)
+      .to('.bv-scan', {opacity:0, duration:.45}, .8);
+  }
+  introTL.to('#introHeader', {autoAlpha:1, duration:.5}, .55)
+    .to('.intro-footer', {autoAlpha:1, duration:.45}, .68)
+    .to('#eyebrow', {autoAlpha:1, y:0, duration:.45}, .82)
+    .fromTo('#decryptTitle', {autoAlpha:0, y:18}, {autoAlpha:1, y:0, duration:.6}, .88)
+    .add(() => decryptText($('#decryptTitle'), 1.55, .15), .98)
+    .to('.subtitle', {autoAlpha:1, y:0, duration:.45}, 1.12)
+    .to('.intro-lede', {autoAlpha:1, y:0, duration:.5}, 1.26)
+    .to('.process-strip', {autoAlpha:1, y:0, duration:.42}, 1.4)
+    .to('.signal-strip', {autoAlpha:1, y:0, duration:.42}, 1.48)
+    .fromTo('#inputPanel', {autoAlpha:0, y:34}, {autoAlpha:1, y:0, duration:.85}, .98)
+    .to('#inputPanel .input-head, #inputPanel .input-label-row, #inputPanel .textarea-shell, #inputPanel .input-foot, #inputPanel .action-row, #inputPanel .calendar-tools, #inputPanel .input-caption', {autoAlpha:1, y:0, duration:.42, stagger:.055}, 1.4)
+    .to({}, {duration:1.1}, 2.3);
+  gsap.fromTo('#vanta-bg', {scale:1.06, opacity:.22}, {scale:1, opacity:.66, duration:3.4, ease:'power2.out'}, 0);
   gsap.to('.signal-bars i', {scaleY:1.6, duration:.9, repeat:-1, yoyo:true, stagger:{each:.07, from:'random'}, ease:'sine.inOut'});
+  introSkipKey = () => { skipIntro(); };
+  introSkipClick = () => { skipIntro(); };
+  if (veil) veil.addEventListener('click', skipIntro);
+  document.addEventListener('keydown', introSkipKey, true);
+  document.addEventListener('pointerdown', introSkipClick, true);
 }
 
 /* ============================== UTIL / INPUT ============================== */
@@ -1114,6 +1547,12 @@ function applyCalendarEvents(events, meta={}){
   showCalendarChip(clean.length);
   if (importCalBtn) importCalBtn.classList.add('is-loaded');
   coreStatus.textContent = `CALENDAR LINKED // ${clean.length} EVENTS QUEUED`;
+  if (state.mapData && state.mapActive){
+    buildFocusSchedule(state.mapData, clean);
+    renderCalendarTimestrip();
+    updateBrainLoad(true);
+    saveSession();
+  }
   return true;
 }
 async function handleCalendarFile(file){
@@ -1210,10 +1649,10 @@ function setInitLoading(on){
   initBtn.disabled = on;
   if (importCalBtn) importCalBtn.disabled = on;
   if (sampleCalBtn) sampleCalBtn.disabled = on;
-  initLabel.textContent = on ? 'SYNTHESIZING CORTEX…' : 'INITIALIZE MAPPING';
+  initLabel.textContent = on ? 'MAPPING NEURAL GRAPH…' : 'MAP MY BRAIN';
   if (on){
     spinTween = gsap.to('#btnArrow', {rotate:360, duration:1, repeat:-1, ease:'none'});
-    coreStatus.textContent = CONFIG.apiKey ? 'CORE LINK // SYNCHRONIZING' : 'CORE LINK // LOCAL CACHE';
+    coreStatus.textContent = CONFIG.apiKey ? 'GEMINI LINK // SYNCHRONIZING' : 'CORE LINK // LOCAL CACHE';
   } else {
     if (spinTween) spinTween.kill();
     gsap.set('#btnArrow',{rotate:0});
@@ -1392,27 +1831,612 @@ function stripJSON(raw){
   if (a < 0 || b < a) return null;
   try{ return JSON.parse(s.slice(a,b+1)); }catch(e){ return null; }
 }
-async function queryAI(text){
-  if (!CONFIG.apiKey || !CONFIG.baseURL || !CONFIG.model) return null;
-  const base = CONFIG.baseURL.trim().replace(/\/+$/,'');
-  const url = base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(), 12000);
-  const system = `You are SYNAPSE, a personal cognition engine. Convert an unstructured brain dump into a dependency-aware neural map. Return ONLY valid JSON and absolutely no markdown or commentary. Schema: {"nodes":[{"id":"you","label":"YOU","type":"self","urgency":0.5,"impact":0.85,"priority_score":0.5,"priority_why":"one line","deadline":"LIVE","summary":"...","next_action":"..."},{"id":"slug","label":"Short label","type":"task|concept|person|deadline","urgency":0.0,"impact":0.0,"priority_score":0.0,"priority_why":"due in 2 days and unblocks 3 tasks","deadline":"FRI 5 PM","summary":"one sentence","next_action":"specific physical action"}],"links":[{"source":"you","target":"slug","reason":"why"}],"focus_path":["you","slug"],"insight":"one sharp paragraph max 45 words"}. Rules: 8-16 nodes; exactly one id "you" with type "self"; every other node must have a link connected to "you"; links are directional: source blocks or feeds target; add cross-links where one item genuinely unblocks another. urgency 0..1 = deadline proximity; impact 0..1 = real-world consequence; priority_score 0..1.4 approximates urgency*impact + blocking bonus; priority_why is one specific line under 100 chars that names the deadline pressure and how many tasks it unblocks. focus_path must start with "you" and contain 4-8 ids in recommended execution order; deadline short uppercase; insight must be specific and decisive.`;
+/* ============================== GEMINI CALL LAYER ============================== */
+class GeminiError extends Error {
+  constructor(message, status = 0, retryable = null){
+    super(message);
+    this.name = 'GeminiError';
+    this.status = status;
+    this.retryable = retryable === null ? (status === 0 || status === 429 || status >= 500) : retryable;
+  }
+}
+
+const RETRY_NOTE = 'Your previous response was rejected because it did not match the required JSON contract. Return ONLY one valid JSON object that exactly matches the schema. Include every required field, respect all count rules, and use only allowed enum values.';
+
+/* Never surface the key or the endpoint in errors or toasts. */
+async function geminiGenerate({system, user, schema, temperature = .4, maxTokens = 2200, timeoutMs = 12000, validate = null, signal = null} = {}){
+  if (!CONFIG.apiKey) throw new GeminiError('GEMINI_NO_KEY', 0, false);
+  const attempt = async (promptText) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const relayAbort = () => controller.abort();
+    if (signal) signal.addEventListener('abort', relayAbort, {once:true});
+    let res;
+    try{
+      res = await fetch(GEMINI_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':CONFIG.apiKey},
+        body:JSON.stringify({
+          systemInstruction:{parts:[{text:system || ''}]},
+          contents:[{role:'user',parts:[{text:promptText}]}],
+          generationConfig:{
+            responseMimeType:'application/json',
+            responseSchema:schema,
+            temperature,
+            maxOutputTokens:maxTokens
+          }
+        }),
+        signal:controller.signal
+      });
+    }catch(e){
+      if (signal && signal.aborted) throw new GeminiError('GEMINI_ABORTED', 0, false);
+      throw new GeminiError(e && e.name === 'AbortError' ? 'GEMINI_TIMEOUT' : 'GEMINI_NETWORK', 0, true);
+    }finally{
+      clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', relayAbort);
+    }
+    if (!res.ok) throw new GeminiError(`GEMINI_HTTP_${res.status}`, res.status, res.status === 429 || res.status >= 500);
+    let data;
+    try{ data = await res.json(); }catch(e){ throw new GeminiError('GEMINI_BAD_RESPONSE', 0, true); }
+    const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+    const text = Array.isArray(parts) ? parts.map(p => (p && p.text) || '').join('') : '';
+    if (!text) throw new GeminiError('GEMINI_EMPTY', 0, true);
+    const parsed = stripJSON(text);
+    if (!parsed) throw new GeminiError('GEMINI_BAD_JSON', 0, true);
+    if (validate){
+      const problem = validate(parsed);
+      if (problem) throw new GeminiError('GEMINI_SCHEMA', 0, true);
+    }
+    return parsed;
+  };
   try{
-    const res = await fetch(url, {
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${CONFIG.apiKey}`},
-      body:JSON.stringify({ model:CONFIG.model, temperature:.45, max_tokens:2200, messages:[{role:'system',content:system},{role:'user',content:`Brain dump:\n${text}`}] }),
-      signal:controller.signal
+    return await attempt(user);
+  }catch(err){
+    if (err instanceof GeminiError && err.retryable && !(signal && signal.aborted)){
+      await sleep(700);
+      return attempt(`${user}\n\n${RETRY_NOTE}`);
+    }
+    throw err;
+  }
+}
+
+/* ============================== STAGE SCHEMAS ============================== */
+const EXTRACTOR_SCHEMA = {
+  type:'OBJECT',
+  properties:{
+    nodes:{
+      type:'ARRAY',
+      items:{
+        type:'OBJECT',
+        properties:{
+          id:{type:'STRING'},
+          label:{type:'STRING'},
+          type:{type:'STRING', enum:['task','concept','person','deadline','self']},
+          urgency:{type:'NUMBER'},
+          deadline:{type:'STRING'},
+          summary:{type:'STRING'},
+          next_action:{type:'STRING'}
+        },
+        required:['id','label','type','urgency','deadline','summary','next_action'],
+        propertyOrdering:['id','label','type','urgency','deadline','summary','next_action']
+      }
+    }
+  },
+  required:['nodes'],
+  propertyOrdering:['nodes']
+};
+
+const LINKER_SCHEMA = {
+  type:'OBJECT',
+  properties:{
+    links:{
+      type:'ARRAY',
+      items:{
+        type:'OBJECT',
+        properties:{
+          source:{type:'STRING'},
+          target:{type:'STRING'},
+          reason:{type:'STRING'}
+        },
+        required:['source','target','reason'],
+        propertyOrdering:['source','target','reason']
+      }
+    }
+  },
+  required:['links'],
+  propertyOrdering:['links']
+};
+
+const PRIORITIZER_SCHEMA = {
+  type:'OBJECT',
+  properties:{
+    priorities:{
+      type:'ARRAY',
+      items:{
+        type:'OBJECT',
+        properties:{
+          id:{type:'STRING'},
+          urgency:{type:'NUMBER'},
+          impact:{type:'NUMBER'},
+          priority_why:{type:'STRING'}
+        },
+        required:['id','urgency','impact','priority_why'],
+        propertyOrdering:['id','urgency','impact','priority_why']
+      }
+    }
+  },
+  required:['priorities'],
+  propertyOrdering:['priorities']
+};
+
+const PLANNER_SCHEMA = {
+  type:'OBJECT',
+  properties:{
+    focus_path:{type:'ARRAY', items:{type:'STRING'}},
+    insight:{type:'STRING'},
+    first_move:{type:'STRING'}
+  },
+  required:['focus_path','insight','first_move'],
+  propertyOrdering:['focus_path','insight','first_move']
+};
+
+const PLAN_SCHEMA = {
+  type:'OBJECT',
+  properties:{
+    steps:{
+      type:'ARRAY',
+      items:{
+        type:'OBJECT',
+        properties:{
+          text:{type:'STRING'},
+          minutes:{type:'INTEGER'}
+        },
+        required:['text','minutes'],
+        propertyOrdering:['text','minutes']
+      }
+    },
+    first_draft_title:{type:'STRING'},
+    first_draft:{type:'STRING'}
+  },
+  required:['steps','first_draft_title','first_draft'],
+  propertyOrdering:['steps','first_draft_title','first_draft']
+};
+
+/* ============================== STAGE PROMPTS ============================== */
+const EXTRACTOR_SYSTEM = `You are the EXTRACTOR agent inside SYNAPSE, a personal cognition engine. You receive an unstructured brain dump and return ONLY a JSON object that matches the response schema. No markdown, no commentary.
+
+Rules:
+- Produce 8 to 14 nodes in total, including the "you" node.
+- Exactly one node has id "you" and type "self": the user's central working memory. Give it a summary and a next_action.
+- Every other id is a lowercase slug (letters, digits, hyphens), unique, 2-32 chars.
+- Every label is short, specific and human-readable (max 6 words).
+- type is one of: task, concept, person, deadline, self.
+- urgency is a number from 0.05 to 1: deadline proximity and consequence. tonight/today/tomorrow and explicit due dates push toward 1; vague someday items stay below 0.4.
+- deadline is a short uppercase phrase such as "FRI · 11:59 PM", "TUE · 9 AM", "DEC 15", "OPEN", or "LIVE CONTEXT".
+- summary is one concrete sentence about why this thread matters.
+- next_action is one specific physical action the user can start in under two minutes.
+- Do not invent people or commitments that the dump does not imply.`;
+
+const LINKER_SYSTEM = `You are the LINKER agent inside SYNAPSE. Input: a JSON array of map nodes. Output: ONLY a JSON object with a links array that matches the schema.
+
+Rules:
+- Every link is directional: source blocks, feeds, or is a prerequisite for target.
+- Never link a node to itself. Use only ids that exist in the input.
+- Produce 12 to 30 links.
+- Every non-"you" node must have at least one link to or from "you".
+- Add cross-links only where one item genuinely unblocks another (a person enables a request, study unblocks an exam).
+- reason is a short lowercase phrase, max 8 words.`;
+
+const PRIORITIZER_SYSTEM = `You are the PRIORITIZER agent inside SYNAPSE. Input: map nodes and links. Output: ONLY a JSON object with a priorities array that matches the schema.
+
+Rules:
+- Include every node id exactly once, including "you".
+- urgency 0..1: deadline proximity and time pressure.
+- impact 0..1: real-world consequence if this slips.
+- priority_why: one specific line, max 90 chars, naming the deadline pressure AND how many other nodes this unblocks.
+- Be decisive and spread the values; do not give everything 1.0.
+- Use only ids present in the input.`;
+
+const PLANNER_SYSTEM = `You are the PLANNER agent inside SYNAPSE. Input: nodes, links and priorities. Output: ONLY a JSON object with focus_path, insight and first_move that matches the schema.
+
+Rules:
+- focus_path contains 4 to 8 unique ids in recommended execution order, starting with "you".
+- Order by consequence and dependency: items that unblock other deadlines come before their dependents; deadline pressure breaks ties.
+- insight is at most 60 words, specific and decisive. Name the core sequencing tradeoff and what to cut. No generic advice.
+- first_move is at most 20 words: the single physical action to start in the next ten minutes.
+- Use only ids present in the input.`;
+
+const PLAN_SYSTEM = `You are SYNAPSE, an execution agent. For one node in a personal task map, produce a concrete action plan and a usable first draft. Return ONLY a JSON object that matches the schema.
+
+Rules:
+- 3 to 5 ordered steps, each doable in one sitting; minutes is an integer 3-180.
+- first_draft_title is a short uppercase title.
+- first_draft is the actual ready-to-use text for step 1 (email, study plan, outline, script, checklist), specific to this node, not instructions about how to write it.
+- No placeholders except [Name] / [Your name] where truly required.`;
+
+/* ============================== STAGE VALIDATION ============================== */
+function makeNodeResolver(nodes){
+  const ids = new Set(nodes.map(n => n.id));
+  const labels = new Map(nodes.map(n => [String(n.label).toLowerCase(), n.id]));
+  return (value) => {
+    if (value && typeof value === 'object') value = value.id;
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw) return null;
+    if (ids.has(raw)) return raw;
+    if (labels.has(raw.toLowerCase())) return labels.get(raw.toLowerCase());
+    const slug = slugId(raw);
+    return ids.has(slug) ? slug : null;
+  };
+}
+
+function validateExtractor(raw){
+  if (!raw || !Array.isArray(raw.nodes)) return 'nodes must be an array';
+  const ids = new Set(), labels = new Set();
+  const out = [];
+  let you = null;
+  for (const n of raw.nodes){
+    if (!n || typeof n !== 'object') continue;
+    const label = String(n.label || n.name || '').replace(/\s+/g,' ').trim().slice(0,48);
+    if (!label) continue;
+    const isYou = String(n.id || '').toLowerCase() === 'you' || String(n.type || '').toLowerCase() === 'self';
+    if (isYou && you) continue;
+    const id = isYou ? 'you' : slugId(n.id || label);
+    if (!id || ids.has(id)) continue;
+    if (!isYou && labels.has(label.toLowerCase())) continue;
+    ids.add(id);
+    if (!isYou) labels.add(label.toLowerCase());
+    let urgency = Number(n.urgency);
+    if (!Number.isFinite(urgency)) urgency = .5;
+    if (urgency > 1) urgency /= 100;
+    const node = {
+      id,
+      label: isYou ? 'YOU' : label,
+      type: isYou ? 'self' : normalizeType(n.type),
+      urgency: clamp(urgency, .05, 1),
+      deadline: String(n.deadline || (isYou ? 'LIVE CONTEXT' : 'OPEN')).slice(0,30),
+      summary: String(n.summary || 'Extracted thought requiring attention.').slice(0,260),
+      next_action: String(n.next_action || 'Define the smallest next physical move.').slice(0,220)
+    };
+    if (isYou) you = node; else out.push(node);
+  }
+  if (!you){
+    you = {id:'you', label:'YOU', type:'self', urgency:.5, deadline:'LIVE CONTEXT',
+      summary:`Central working memory. ${out.length} open loops recovered from the dump.`,
+      next_action:'Follow the highest-urgency thread; do not context-switch until it moves.'};
+  }
+  if (out.length > 15) out.length = 15;
+  if (out.length < 7) return `expected at least 8 nodes, got ${out.length + 1}`;
+  raw.nodes = [you, ...out];
+  return null;
+}
+
+function validateLinks(raw, nodes){
+  if (!raw || !Array.isArray(raw.links)) return 'links must be an array';
+  const resolve = makeNodeResolver(nodes);
+  const seen = new Set(), connected = new Set(), out = [];
+  for (const l of raw.links){
+    if (!l || typeof l !== 'object') continue;
+    const source = resolve(l.source), target = resolve(l.target);
+    if (!source || !target || source === target) continue;
+    const key = [source, target].sort().join('->');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (source === 'you') connected.add(target);
+    if (target === 'you') connected.add(source);
+    out.push({source, target, reason:String(l.reason || 'Neural dependency').replace(/\s+/g,' ').trim().slice(0,100)});
+  }
+  for (const n of nodes){
+    if (n.id === 'you' || connected.has(n.id)) continue;
+    const key = `you->${n.id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    connected.add(n.id);
+    out.push({source:'you', target:n.id, reason:'Primary thread'});
+  }
+  if (out.length < 12) return `expected 12-30 links, got ${out.length}`;
+  raw.links = out.slice(0, 30);
+  return null;
+}
+
+function validatePrioritiesCoverage(raw, nodes){
+  if (!raw || !Array.isArray(raw.priorities)) return 'priorities must be an array';
+  const ids = new Set(nodes.map(n => n.id));
+  const resolve = makeNodeResolver(nodes);
+  const seen = new Set();
+  for (const p of raw.priorities){
+    if (!p || typeof p !== 'object') continue;
+    const id = resolve(p.id);
+    if (id && ids.has(id)) seen.add(id);
+  }
+  if (!seen.size) return 'no valid priorities';
+  if (seen.size < ids.size) return `priorities missing ${ids.size - seen.size} node id(s)`;
+  return null;
+}
+
+function applyPriorities(raw, nodes){
+  const resolve = makeNodeResolver(nodes);
+  const byId = new Map();
+  for (const p of (raw && raw.priorities) || []){
+    if (!p || typeof p !== 'object') continue;
+    const id = resolve(p.id);
+    if (!id || byId.has(id)) continue;
+    let urgency = Number(p.urgency);
+    if (!Number.isFinite(urgency)) urgency = .5;
+    if (urgency > 1) urgency /= 100;
+    let impact = Number(p.impact);
+    if (!Number.isFinite(impact)) impact = .6;
+    if (impact > 1) impact /= 100;
+    byId.set(id, {
+      urgency: clamp(urgency, 0, 1),
+      impact: clamp(impact, 0, 1),
+      why: String(p.priority_why || '').replace(/\s+/g,' ').trim().slice(0,100)
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const content = data?.choices?.[0]?.message?.content;
-    const parsed = stripJSON(content);
-    return parsed ? normalizeMapData(parsed) : null;
-  }catch(e){ return null; }
-  finally{ clearTimeout(timer); }
+  }
+  nodes.forEach(n => {
+    const p = byId.get(n.id);
+    if (p){
+      n.urgency = clamp(p.urgency, .05, 1);
+      n.impact = clamp(p.impact, .05, 1);
+      if (p.why) n.priority_why = p.why;
+    } else {
+      n.urgency = clamp(Number(n.urgency) || .5, .05, 1);
+      if (!Number.isFinite(Number(n.impact))) n.impact = n.id === 'you' ? .85 : .6;
+    }
+  });
+  return byId.size;
+}
+
+function clampWords(value, max){
+  const words = String(value || '').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  return words.slice(0, max).join(' ');
+}
+
+function validatePlanner(raw, nodes){
+  if (!raw || !Array.isArray(raw.focus_path)) return 'focus_path must be an array';
+  const resolve = makeNodeResolver(nodes);
+  const path = ['you'];
+  for (const v of raw.focus_path){
+    const id = resolve(v);
+    if (id && !path.includes(id)) path.push(id);
+  }
+  if (path.length < 4) return 'focus_path needs 4-8 unique ids';
+  const insight = clampWords(raw.insight, 60);
+  if (!insight) return 'insight required';
+  raw.focus_path = path.slice(0, 8);
+  raw.insight = insight.slice(0, 420);
+  raw.first_move = clampWords(raw.first_move || 'Start the top thread now.', 20).slice(0,180);
+  return null;
+}
+
+/* ============================== STAGE FALLBACKS ============================== */
+function cloneCachedMap(){ return JSON.parse(JSON.stringify(CACHED_MAP)); }
+
+function summarizeNodeTypes(nodes){
+  const counts = {task:0, concept:0, person:0, deadline:0, self:0};
+  nodes.forEach(n => { if (counts[n.type] !== undefined) counts[n.type]++; });
+  return counts;
+}
+
+function fallbackExtractor(text){
+  if (!text || isSampleDump(text)) return cloneCachedMap().nodes;
+  return localAnalyze(text).nodes;
+}
+
+function fallbackLinks(nodes){
+  const links = nodes.filter(n => n.id !== 'you').map(n => ({source:'you', target:n.id, reason:'Primary thread'}));
+  for (let i = 2; i < nodes.length; i += 3){
+    links.push({source:nodes[i-1].id, target:nodes[i].id, reason:'Adjacent context'});
+  }
+  return links;
+}
+
+function applyFallbackPriorities(nodes){
+  nodes.forEach(n => {
+    const cached = CACHED_PRIORITY[n.id];
+    n.urgency = clamp(Number(n.urgency) || .5, .05, 1);
+    n.impact = clamp(Number(cached ? cached.impact : (n.id === 'you' ? .85 : .6)) || .6, .05, 1);
+    n.priority_why = String(n.priority_why || (cached && cached.priority_why) || autoPriorityWhy(n, 0)).slice(0,160);
+  });
+}
+
+function fallbackPlanner(nodes, links){
+  const blockCount = new Map(nodes.map(n => [n.id, 0]));
+  links.forEach(l => {
+    if (l.source === 'you' || l.target === 'you') return;
+    blockCount.set(l.source, (blockCount.get(l.source) || 0) + 1);
+  });
+  const ranked = nodes.filter(n => n.id !== 'you').map(n => ({
+    node:n,
+    score: clamp((Number(n.urgency) || .5) * (Number(n.impact) || .6) + Math.min(.36, (blockCount.get(n.id) || 0) * .06), 0, 1.4)
+  })).sort((a, b) => b.score - a.score);
+  const top = ranked[0] && ranked[0].node;
+  const second = ranked[1] && ranked[1].node;
+  const focus_path = ['you', ...ranked.slice(0, 5).map(x => x.node.id)];
+  const insight = `${nodes.length - 1} open loops. “${top ? top.label : 'the highest-consequence thread'}” carries the most consequence right now; move it before the rest. Protect one clean block for “${second ? second.label : 'the next thread'}” and let lower-consequence threads absorb the slack.`;
+  const first_move = String((top && top.next_action) || 'Define the smallest physical next action and start a 10-minute sprint.').slice(0,180);
+  return {focus_path, insight, first_move};
+}
+
+/* ============================== 4-STAGE PIPELINE ============================== */
+async function runAgentPipeline(text, opts = {}){
+  const demo = !!opts.demo;
+  const onStage = typeof opts.onStage === 'function' ? opts.onStage : () => {};
+  const signal = opts.signal || null;
+  const aborted = () => !!(signal && signal.aborted);
+  const stages = [];
+  const emit = ev => {
+    stages.push(ev);
+    try{ onStage(ev); }catch(e){/* UI must never break the pipeline */}
+  };
+  const rawText = String(text || '').replace(/\r/g,'').trim().slice(0, 6000);
+
+  if (demo){
+    const cache = cloneCachedMap();
+    const simulated = [
+      ['extractor', 430, `${cache.nodes.length - 1} threads recovered from the cached neural sample.`],
+      ['linker', 330, `${cache.links.length} dependency edges restored; every thread anchored to YOU.`],
+      ['prioritizer', 360, `${cache.nodes.length - 1} threads ranked by urgency × impact + blocking.`],
+      ['planner', 430, `${Math.max(3, cache.focus_path.length - 1)}-step focus path restored from cache; insight ready.`]
+    ];
+    for (const [stage, delay, summary] of simulated){
+      emit({stage, status:'running', summary:'', ms:0, source:'cache'});
+      const t0 = performance.now();
+      await sleep(delay);
+      emit({stage, status:'done', summary, ms:Math.round(performance.now() - t0), source:'cache'});
+    }
+    const mapData = normalizeMapData(cache) || normalizeMapData(cloneCachedMap());
+    return {mapData, stages, mode:'demo'};
+  }
+
+  const canLive = !!CONFIG.apiKey;
+  const budgetEnd = performance.now() + 30000;
+  const overBudget = () => performance.now() > budgetEnd;
+  let authDead = false;
+  let allLive = canLive;
+
+  const noteAuthFailure = err => {
+    if (err instanceof GeminiError && (err.status === 400 || err.status === 401 || err.status === 403)) authDead = true;
+  };
+  const canCall = () => canLive && !authDead && !overBudget() && !aborted();
+
+  /* ---- EXTRACTOR ---- */
+  let nodes = null, extractorLive = false;
+  const tx = performance.now();
+  emit({stage:'extractor', status:'running', summary:'', ms:0, source:canCall() ? 'live' : 'cache'});
+  try{
+    if (!canCall()) throw new GeminiError('GEMINI_SKIP', 0, false);
+    const raw = await geminiGenerate({
+      system: EXTRACTOR_SYSTEM,
+      user: `BRAIN DUMP:\n"""\n${rawText}\n"""\nReturn the nodes JSON now.`,
+      schema: EXTRACTOR_SCHEMA,
+      temperature: .3,
+      maxTokens: 2600,
+      timeoutMs: 12000,
+      signal,
+      validate: validateExtractor
+    });
+    nodes = raw.nodes;
+    extractorLive = true;
+  }catch(err){
+    noteAuthFailure(err);
+    nodes = fallbackExtractor(rawText);
+  }
+  if (!extractorLive) allLive = false;
+  const typeCounts = summarizeNodeTypes(nodes);
+  emit({
+    stage:'extractor',
+    status: extractorLive ? 'done' : 'fallback',
+    ms: Math.round(performance.now() - tx),
+    source: extractorLive ? 'live' : 'cache',
+    summary: extractorLive
+      ? `Extracted ${Math.max(0, nodes.length - 1)} threads · ${typeCounts.deadline} deadlines · ${typeCounts.person} people.`
+      : `Live extractor unavailable · local analyzer recovered ${Math.max(0, nodes.length - 1)} threads from the raw dump.`
+  });
+
+  /* ---- LINKER ---- */
+  let links = null, linkerLive = false;
+  const tl = performance.now();
+  emit({stage:'linker', status:'running', summary:'', ms:0, source:canCall() ? 'live' : 'cache'});
+  try{
+    if (!canCall()) throw new GeminiError('GEMINI_SKIP', 0, false);
+    const raw = await geminiGenerate({
+      system: LINKER_SYSTEM,
+      user: `NODES JSON:\n${JSON.stringify(nodes.map(n => ({id:n.id, label:n.label, type:n.type, urgency:n.urgency, deadline:n.deadline})))}\nReturn the links JSON now.`,
+      schema: LINKER_SCHEMA,
+      temperature: .3,
+      maxTokens: 1800,
+      timeoutMs: 12000,
+      signal,
+      validate: r => validateLinks(r, nodes)
+    });
+    links = raw.links;
+    linkerLive = true;
+  }catch(err){
+    noteAuthFailure(err);
+    links = fallbackLinks(nodes);
+  }
+  if (!linkerLive) allLive = false;
+  const crossLinks = links.filter(l => l.source !== 'you' && l.target !== 'you').length;
+  emit({
+    stage:'linker',
+    status: linkerLive ? 'done' : 'fallback',
+    ms: Math.round(performance.now() - tl),
+    source: linkerLive ? 'live' : 'cache',
+    summary: linkerLive
+      ? `${links.length} dependencies mapped · ${crossLinks} cross-links · all threads anchored to YOU.`
+      : `Live linker unavailable · derived YOU anchors + ${crossLinks} adjacency links from node order.`
+  });
+
+  /* ---- PRIORITIZER ---- */
+  let prioLive = false;
+  const tp = performance.now();
+  emit({stage:'prioritizer', status:'running', summary:'', ms:0, source:canCall() ? 'live' : 'cache'});
+  try{
+    if (!canCall()) throw new GeminiError('GEMINI_SKIP', 0, false);
+    const raw = await geminiGenerate({
+      system: PRIORITIZER_SYSTEM,
+      user: `MAP JSON:\n${JSON.stringify({nodes:nodes.map(n => ({id:n.id, label:n.label, type:n.type, urgency:n.urgency, deadline:n.deadline})), links:links.map(l => ({source:l.source, target:l.target, reason:l.reason}))})}\nReturn the priorities JSON now.`,
+      schema: PRIORITIZER_SCHEMA,
+      temperature: .35,
+      maxTokens: 2000,
+      timeoutMs: 12000,
+      signal,
+      validate: r => validatePrioritiesCoverage(r, nodes)
+    });
+    applyPriorities(raw, nodes);
+    prioLive = true;
+  }catch(err){
+    noteAuthFailure(err);
+    applyFallbackPriorities(nodes);
+  }
+  if (!prioLive) allLive = false;
+  const topNode = nodes.filter(n => n.id !== 'you').sort((a, b) => (b.urgency * b.impact) - (a.urgency * a.impact))[0];
+  emit({
+    stage:'prioritizer',
+    status: prioLive ? 'done' : 'fallback',
+    ms: Math.round(performance.now() - tp),
+    source: prioLive ? 'live' : 'cache',
+    summary: prioLive
+      ? `Ranked ${Math.max(0, nodes.length - 1)} threads · top: “${topNode ? topNode.label : '—'}” · blocking recomputed on the graph.`
+      : `Live prioritizer unavailable · cached impact weights + extracted urgency applied.`
+  });
+
+  /* ---- PLANNER ---- */
+  let plan = null, plannerLive = false;
+  const tpl = performance.now();
+  emit({stage:'planner', status:'running', summary:'', ms:0, source:canCall() ? 'live' : 'cache'});
+  try{
+    if (!canCall()) throw new GeminiError('GEMINI_SKIP', 0, false);
+    const raw = await geminiGenerate({
+      system: PLANNER_SYSTEM,
+      user: `MAP JSON:\n${JSON.stringify({nodes:nodes.map(n => ({id:n.id, label:n.label, type:n.type, urgency:Number(n.urgency.toFixed(2)), impact:Number(n.impact.toFixed(2)), deadline:n.deadline})), links:links.map(l => ({source:l.source, target:l.target})), priorities:nodes.map(n => ({id:n.id, urgency:n.urgency, impact:n.impact, priority_why:n.priority_why || ''}))})}\nReturn the plan JSON now.`,
+      schema: PLANNER_SCHEMA,
+      temperature: .4,
+      maxTokens: 1200,
+      timeoutMs: 12000,
+      signal,
+      validate: r => validatePlanner(r, nodes)
+    });
+    plan = {focus_path:raw.focus_path, insight:raw.insight, first_move:raw.first_move};
+    plannerLive = true;
+  }catch(err){
+    noteAuthFailure(err);
+    plan = fallbackPlanner(nodes, links);
+  }
+  if (!plannerLive) allLive = false;
+  emit({
+    stage:'planner',
+    status: plannerLive ? 'done' : 'fallback',
+    ms: Math.round(performance.now() - tpl),
+    source: plannerLive ? 'live' : 'cache',
+    summary: plannerLive
+      ? `${Math.max(3, plan.focus_path.length - 1)}-step focus path locked · first move: “${plan.first_move || 'start the top thread'}”.`
+      : `Live planner unavailable · path ordered by computed priority; insight synthesized locally.`
+  });
+
+  const rawMap = {nodes, links, focus_path:plan.focus_path, insight:plan.insight};
+  const mapData = normalizeMapData(rawMap) || normalizeMapData(cloneCachedMap());
+  return {mapData, stages, mode: allLive ? 'live' : 'demo'};
 }
 function normalizePlanData(raw){
   if (!raw || !Array.isArray(raw.steps)) return null;
@@ -1434,26 +2458,20 @@ function normalizePlanData(raw){
   };
 }
 async function queryNodePlan(node){
-  if (!CONFIG.apiKey || !CONFIG.baseURL || !CONFIG.model) return null;
-  const base = CONFIG.baseURL.trim().replace(/\/+$/,'');
-  const url = base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(), 12000);
-  const system = `You are SYNAPSE, an execution agent. For one node in a personal task map, produce a concrete action plan and a usable first draft. Return ONLY valid JSON, no markdown or commentary. Schema: {"steps":[{"text":"specific physical action","minutes":15}],"first_draft_title":"SHORT UPPERCASE TITLE","first_draft":"complete ready-to-use draft"}. Rules: 3-5 steps, ordered, each doable in one sitting; minutes is an integer 3-180; first_draft must be the actual text for step 1 (email, study plan, outline, script, checklist, etc.), specific to this node, not instructions about how to write it. No placeholders except [Name] / [Your name] where truly required.`;
+  if (!CONFIG.apiKey) return null;
   const context = `NODE: ${node.label}\nTYPE: ${node.type}\nDEADLINE: ${node.deadline}\nURGENCY: ${node.urgency}\nSUMMARY: ${node.summary}\nNEXT ACTION: ${node.next_action}\nTASK COMPLETION MEANS: the underlying loop is closed and the node leaves the map.\nCreate the plan and the first draft now.`;
   try{
-    const res = await fetch(url, {
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${CONFIG.apiKey}`},
-      body:JSON.stringify({ model:CONFIG.model, temperature:.5, max_tokens:1000, messages:[{role:'system',content:system},{role:'user',content:context}] }),
-      signal:controller.signal
+    const raw = await geminiGenerate({
+      system: PLAN_SYSTEM,
+      user: context,
+      schema: PLAN_SCHEMA,
+      temperature: .5,
+      maxTokens: 1100,
+      timeoutMs: 12000,
+      validate: r => normalizePlanData(r) ? null : 'invalid plan shape'
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const parsed = stripJSON(data?.choices?.[0]?.message?.content);
-    return normalizePlanData(parsed);
+    return normalizePlanData(raw);
   }catch(e){ return null; }
-  finally{ clearTimeout(timer); }
 }
 
 /* ---------- local fallback analyzer: any pasted text works ---------- */
@@ -1623,26 +2641,26 @@ function makeNodeObject(node){
   const score = clamp(Number(node.priorityScore ?? node.urgency ?? .5), 0, 1.4);
   const radius = node.id === 'you' ? 7.2 : 3.0 + clamp(score / 1.1, 0, 1) * 4.0;
   const group = new THREE.Group();
-  const glowMat = new THREE.SpriteMaterial({map:makeGlowTexture(), color:new THREE.Color(color), transparent:true, opacity:node.id==='you'?.86:.58, blending:THREE.AdditiveBlending, depthTest:false, depthWrite:false});
-  const glow = new THREE.Sprite(glowMat); glow.scale.setScalar(radius * (node.id==='you'?10:7.5)); glow.raycast=()=>{}; group.add(glow);
-  const haloMat = new THREE.MeshBasicMaterial({color:new THREE.Color(color), transparent:true, opacity:.09, blending:THREE.AdditiveBlending, depthWrite:false});
+  const glowMat = new THREE.SpriteMaterial({map:makeGlowTexture(), color:new THREE.Color(color), transparent:true, opacity:node.id==='you'?.98:.67, blending:THREE.AdditiveBlending, depthTest:false, depthWrite:false});
+  const glow = new THREE.Sprite(glowMat); glow.scale.setScalar(radius * (node.id==='you'?11.4:8.6)); glow.raycast=()=>{}; group.add(glow);
+  const haloMat = new THREE.MeshBasicMaterial({color:new THREE.Color(color), transparent:true, opacity:.115, blending:THREE.AdditiveBlending, depthWrite:false});
   const halo = new THREE.Mesh(new THREE.SphereGeometry(radius*1.55, 20, 20), haloMat); halo.raycast=()=>{}; group.add(halo);
   const coreMat = new THREE.MeshBasicMaterial({color:new THREE.Color(color), transparent:true, opacity:1});
   const core = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 24), coreMat); group.add(core);
   const innerMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.7, blending:THREE.AdditiveBlending, depthWrite:false});
   const inner = new THREE.Mesh(new THREE.SphereGeometry(radius*.32, 16, 16), innerMat); inner.raycast=()=>{}; group.add(inner);
   const ringMat = new THREE.SpriteMaterial({map:makeRingTexture(), color:new THREE.Color('#67e8f9'), transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthTest:false, depthWrite:false});
-  const ring = new THREE.Sprite(ringMat); ring.scale.setScalar(radius*5.4); ring.raycast=()=>{}; ring.renderOrder=45; group.add(ring);
+  const ring = new THREE.Sprite(ringMat); ring.scale.setScalar(radius*5.9); ring.raycast=()=>{}; ring.renderOrder=45; group.add(ring);
   const label = makeLabelSprite(node, radius, color); group.add(label);
   let badge = null;
   const focusIdx = state.focusIndex.get(node.id);
   if (focusIdx && node.id !== 'you'){ badge = makeBadgeSprite(focusIdx); badge.position.set(radius+5.5, radius+5.5, 0); group.add(badge); }
   let criticalHalo = null, criticalTag = null, bottleneckTag = null;
   if (node.__critical && node.id !== 'you'){
-    const chMat = new THREE.SpriteMaterial({map:makeRingTexture(), color:new THREE.Color('#ff334f'), transparent:true, opacity:.5, blending:THREE.AdditiveBlending, depthTest:false, depthWrite:false});
-    criticalHalo = new THREE.Sprite(chMat); criticalHalo.scale.setScalar(radius*6.4); criticalHalo.raycast=()=>{}; criticalHalo.renderOrder=46; group.add(criticalHalo);
+    const chMat = new THREE.SpriteMaterial({map:makeRingTexture(), color:new THREE.Color('#ff334f'), transparent:true, opacity:.58, blending:THREE.AdditiveBlending, depthTest:false, depthWrite:false});
+    criticalHalo = new THREE.Sprite(chMat); criticalHalo.scale.setScalar(radius*7.0); criticalHalo.raycast=()=>{}; criticalHalo.renderOrder=46; group.add(criticalHalo);
     criticalTag = makePriorityTag('CRITICAL', '#ff4d5e'); criticalTag.position.set(0, radius+10.5, 0); group.add(criticalTag);
-    gsap.to(criticalHalo.scale,{x:radius*7.2,y:radius*7.2,duration:1.15+Math.random()*.4,repeat:-1,yoyo:true,ease:'sine.inOut'});
+    gsap.to(criticalHalo.scale,{x:radius*7.9,y:radius*7.9,duration:.95+Math.random()*.35,repeat:-1,yoyo:true,ease:'sine.inOut'});
   }
   if (node.blocking > 0 && node.id !== 'you'){
     bottleneckTag = makePriorityTag('BOTTLENECK' + (node.blocking > 1 ? ' ×' + node.blocking : ''), '#fbbf24');
@@ -1691,7 +2709,7 @@ function createGraph(){
     .linkCurvature(.06)
     .linkDirectionalParticles(2)
     .linkDirectionalParticleWidth(1.4)
-    .linkDirectionalParticleSpeed(.006)
+    .linkDirectionalParticleSpeed(.0045)
     .linkDirectionalParticleColor(() => '#67e8f9')
     .d3AlphaDecay(.028)
     .d3VelocityDecay(.28)
@@ -1702,9 +2720,9 @@ function createGraph(){
   graph.width(window.innerWidth).height(window.innerHeight);
   const controls = graph.controls();
   controls.autoRotate = true;
-  controls.autoRotateSpeed = .42;
+  controls.autoRotateSpeed = .3;
   controls.enableDamping = true;
-  controls.dampingFactor = .08;
+  controls.dampingFactor = .065;
   controls.minDistance = 70;
   controls.maxDistance = 800;
   controls.enablePan = false;
@@ -1713,6 +2731,7 @@ function createGraph(){
   const scene = graph.scene();
   addStarfield(scene);
   buildPriorityRings(scene);
+  startLabelDeclutter();
   state.graphReady = true;
   graph.cameraPosition({x:0,y:0,z:180},{x:0,y:0,z:0},0);
   const p = new THREE.Group();
@@ -1786,10 +2805,10 @@ function showPriorityRings(on, immediate=false){
     group.scale.setScalar(immediate ? 1 : .72);
     state.priorityRings.forEach((r, i) => {
       if (immediate){
-        r.lineMat.opacity = .4; r.glowMat.opacity = .07; r.labelMat.opacity = .95;
+        r.lineMat.opacity = .56; r.glowMat.opacity = .13; r.labelMat.opacity = .95;
       } else {
-        gsap.to(r.lineMat,{opacity:.4,duration:.55,delay:.06+i*.08,ease:'power2.out'});
-        gsap.to(r.glowMat,{opacity:.07,duration:.55,delay:.06+i*.08,ease:'power2.out'});
+        gsap.to(r.lineMat,{opacity:.56,duration:.55,delay:.06+i*.08,ease:'power2.out'});
+        gsap.to(r.glowMat,{opacity:.13,duration:.55,delay:.06+i*.08,ease:'power2.out'});
         gsap.to(r.labelMat,{opacity:.95,duration:.45,delay:.14+i*.08,ease:'power2.out'});
       }
     });
@@ -2001,11 +3020,11 @@ async function runTerminal(growthPromise){
   $('#terminalStatus').textContent = 'STREAM_01';
   const n = Math.max(0,state.mapData.nodes.length-1);
   const steps = [
-    ['parsing input...', 'dim'],
-    [`extracting ${n} entities...`, ''],
-    ['classifying semantic types...', ''],
-    ['computing dependency graph...', ''],
-    ['ranking urgency x impact...', '']
+    ['extractor // parsing input...', 'dim'],
+    [`extractor // recovering ${n} threads...`, ''],
+    ['linker // mapping dependencies...', ''],
+    ['prioritizer // ranking urgency x impact...', ''],
+    ['planner // locking focus path...', '']
   ];
   for (const [text, cls] of steps){
     if (token !== state.terminalToken) return;
@@ -2084,6 +3103,7 @@ function applyNodeFocus(){
 }
 function handleNodeClick(node){
   if (!node || !state.growthComplete || state.focusRunning || state.insightOpen) return;
+  if (state.uthOpen) closeUth();
   const data = state.mapData.nodes.find(n=>n.id===node.id) || node;
   if (data.__completing) return;
   state.selectedNodeId = data.id;
@@ -2105,11 +3125,12 @@ function handleNodeClick(node){
   renderInspector(data);
   gsap.killTweensOf(inspector);
   gsap.fromTo(inspector,{x:38,autoAlpha:0},{x:0,autoAlpha:1,duration:.5,ease:'power3.out'});
-  const dist = 110;
+  const degree = Math.max(1, (state.neighborIds.size || 1) - 1);
+  const dist = 96 + Math.min(66, degree * 9);
   const hyp = Math.hypot(data.x||0,data.y||0,data.z||0);
   const target = {x:data.x||0,y:data.y||0,z:data.z||0};
   const cam = hyp > 2 ? {x:target.x*(1+dist/hyp),y:target.y*(1+dist/hyp),z:target.z*(1+dist/hyp)} : {x:0,y:30,z:150};
-  graph.cameraPosition(cam, target, 1150);
+  graph.cameraPosition(cam, target, 1400);
 }
 function renderInspector(node){
   if (draftTypingTween){ draftTypingTween.kill(); draftTypingTween = null; }
@@ -2178,10 +3199,10 @@ function closeInspector(){
   if (!state.focusRunning && !state.insightOpen){
     if (state.priorityView){
       graph.controls().autoRotate = false;
-      graph.cameraPosition({x:0,y:0,z:282},{x:0,y:0,z:0},1000);
+      graph.cameraPosition({x:0,y:0,z:282},{x:0,y:0,z:0},1350);
     } else {
       graph.controls().autoRotate = true;
-      graph.cameraPosition({x:0,y:0,z:245},{x:0,y:0,z:0},1000);
+      graph.cameraPosition({x:0,y:0,z:245},{x:0,y:0,z:0},1350);
     }
   }
 }
@@ -2480,6 +3501,12 @@ function completeNode(node){
     if (selectedNow) closeInspector();
     else { applyNodeFocus(); applyLinkStyles(); }
     updateTop5Active();
+    state.planCache.delete(nodeId);
+    state.planRequests.delete(nodeId);
+    state.schedule = state.schedule.filter(s => s.nodeId !== nodeId);
+    renderCalendarTimestrip();
+    updateBrainLoad(true);
+    saveSession();
     if (state.mapData.focus_path.length < 2){
       focusBtn.disabled = true;
       focusBtn.classList.remove('ready');
@@ -2613,17 +3640,667 @@ function hideInsight(immediate=false){
   if (!state.inspectorOpen && !state.focusRunning) graph.controls().autoRotate = !state.priorityView;
 }
 
-/* ============================== MAP TRANSITION / RESET ============================== */
-function setModeBadge(mode){
-  const b = $('#modeBadge');
-  b.dataset.mode = mode;
-  $('#modeBadgeText').textContent = mode === 'live' ? 'LIVE' : 'CACHED';
-  b.title = mode === 'live' ? 'Live inference from your configured model' : 'Cached / local inference';
+/* ============================== PHASE 2 // SCHEDULE + ICS + GAUGE + SESSION ============================== */
+const SESSION_KEY = 'synapse.session.v1';
+const SCHEDULE_DAYS = 7;
+const SCHEDULE_TRACK_START = 8 * 60;
+const SCHEDULE_TRACK_END = 22 * 60;
+const WORK_START_MIN = 9 * 60;
+const WORK_END_MIN = 21 * 60;
+
+function localDateKey(d){
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
 }
-async function showMap(){
+function minutesFromDate(d){
+  return d.getHours() * 60 + d.getMinutes();
+}
+function minuteLabel(m){
+  const v = clamp(Math.round(m), 0, 24*60);
+  return `${pad2(Math.floor(v/60))}:${pad2(v%60)}`;
+}
+function scheduleDayList(){
+  const base = startOfLocalDay(new Date());
+  return Array.from({length:SCHEDULE_DAYS}, (_,i) => {
+    const d = new Date(base);
+    d.setDate(d.getDate()+i);
+    return d;
+  });
+}
+function calendarBusyIntervals(dateKey, events){
+  const list = [];
+  (Array.isArray(events) ? events : []).forEach(ev => {
+    if (!(ev && ev.start instanceof Date) || Number.isNaN(ev.start.getTime())) return;
+    if (localDateKey(ev.start) !== dateKey) return;
+    let start, end;
+    if (ev.allDay){
+      start = WORK_START_MIN;
+      end = 17 * 60;
+    } else {
+      start = minutesFromDate(ev.start);
+      if (ev.end instanceof Date && !Number.isNaN(ev.end.getTime()) && localDateKey(ev.end) === dateKey){
+        end = Math.max(start + 15, minutesFromDate(ev.end));
+      } else {
+        end = start + 60;
+      }
+    }
+    start = clamp(start, SCHEDULE_TRACK_START, SCHEDULE_TRACK_END);
+    end = clamp(end, start + 15, SCHEDULE_TRACK_END);
+    if (end - start < 15) end = Math.min(SCHEDULE_TRACK_END, start + 15);
+    list.push({start, end, summary:String(ev.summary || 'Event')});
+  });
+  list.sort((a,b) => a.start - b.start || a.end - b.end);
+  const merged = [];
+  for (const iv of list){
+    const last = merged[merged.length-1];
+    if (last && iv.start <= last.end){
+      last.end = Math.max(last.end, iv.end);
+      if (!last.summaries.includes(iv.summary)) last.summaries.push(iv.summary);
+    } else {
+      merged.push({start:iv.start, end:iv.end, summaries:[iv.summary]});
+    }
+  }
+  return merged;
+}
+function buildFocusSchedule(mapData, events){
+  if (!mapData || !Array.isArray(mapData.nodes) || !mapData.nodes.length){
+    state.schedule = [];
+    return state.schedule;
+  }
+  const byId = new Map(mapData.nodes.map(n => [n.id, n]));
+  const ordered = [], seen = new Set();
+  (Array.isArray(mapData.focus_path) ? mapData.focus_path : []).forEach(id => {
+    if (id === 'you' || seen.has(id)) return;
+    const node = byId.get(id);
+    if (!node || node.__calendar) return;
+    seen.add(id);
+    ordered.push(node);
+  });
+  if (ordered.length < 6){
+    mapData.nodes
+      .filter(n => n.id !== 'you' && !n.__calendar && !seen.has(n.id))
+      .sort((a,b) => (Number(b.priority_score)||0) - (Number(a.priority_score)||0) || (Number(b.urgency)||0) - (Number(a.urgency)||0) || String(a.id).localeCompare(String(b.id)))
+      .forEach(n => { if (ordered.length < 6){ seen.add(n.id); ordered.push(n); } });
+  }
+  const candidates = ordered.slice(0, 6);
+  if (!candidates.length){
+    state.schedule = [];
+    return state.schedule;
+  }
+  const calendarEvents = Array.isArray(events) ? events : state.importedCalendarEvents;
+  const days = scheduleDayList();
+  const now = new Date();
+  const todayKey = localDateKey(now);
+  const nowMin = minutesFromDate(now);
+  const dayBusy = new Map(), dayFocus = new Map();
+  days.forEach(d => {
+    const key = localDateKey(d);
+    dayBusy.set(key, calendarBusyIntervals(key, calendarEvents));
+    dayFocus.set(key, []);
+  });
+  const items = [];
+  for (const node of candidates){
+    if (items.length >= 6) break;
+    const urgency = clamp(Number(node.urgency) || .5, 0, 1);
+    const duration = clamp(Math.round((30 + urgency * 60) / 15) * 15, 30, 90);
+    for (const day of days){
+      const key = localDateKey(day);
+      let cursor = WORK_START_MIN;
+      if (key === todayKey){
+        const earliest = Math.ceil((nowMin + 5) / 15) * 15;
+        cursor = Math.max(cursor, earliest);
+      }
+      if (cursor + duration > WORK_END_MIN) continue;
+      const occupied = [...dayBusy.get(key), ...dayFocus.get(key)].sort((a,b) => a.start - b.start || a.end - b.end);
+      let slot = null;
+      for (const iv of occupied){
+        if (iv.end <= cursor) continue;
+        if (iv.start - cursor >= duration){ slot = cursor; break; }
+        cursor = Math.max(cursor, iv.end);
+        if (cursor + duration > WORK_END_MIN) break;
+      }
+      if (slot === null && cursor + duration <= WORK_END_MIN) slot = cursor;
+      if (slot !== null){
+        const startMin = slot;
+        const item = {
+          nodeId: node.id,
+          label: String(node.label || node.id).slice(0, 48),
+          dateKey: key,
+          startMin,
+          endMin: startMin + duration,
+          minutes: duration
+        };
+        dayFocus.get(key).push({start:item.startMin, end:item.endMin});
+        dayFocus.get(key).sort((a,b) => a.start - b.start);
+        items.push(item);
+        break;
+      }
+    }
+  }
+  state.schedule = items;
+  return items;
+}
+function renderCalendarTimestrip(){
+  if (!timestripBody) return;
+  const days = scheduleDayList();
+  const events = Array.isArray(state.importedCalendarEvents) ? state.importedCalendarEvents : [];
+  const schedule = Array.isArray(state.schedule) ? state.schedule : [];
+  const todayKey = localDateKey(new Date());
+  const windowStart = days[0].getTime();
+  const windowEnd = new Date(days[6]); windowEnd.setDate(windowEnd.getDate()+1);
+  const busyEvents = events.filter(ev => ev && ev.start instanceof Date && !Number.isNaN(ev.start.getTime()) && ev.start.getTime() >= windowStart && ev.start.getTime() < windowEnd.getTime());
+  const span = SCHEDULE_TRACK_END - SCHEDULE_TRACK_START;
+  const cols = [];
+  days.forEach(day => {
+    const key = localDateKey(day);
+    const isToday = key === todayKey;
+    const busy = calendarBusyIntervals(key, events);
+    const focus = schedule.filter(s => s.dateKey === key);
+    const blocks = [];
+    busy.forEach(b => {
+      const summaries = b.summaries.join(' / ');
+      blocks.push({kind:'busy', start:b.start, end:b.end, label:summaries, title:`BUSY · ${minuteLabel(b.start)}–${minuteLabel(b.end)} · ${summaries}`});
+    });
+    focus.forEach(f => {
+      blocks.push({kind:'focus', start:f.startMin, end:f.endMin, label:f.label, title:`FOCUS · ${f.label} · ${minuteLabel(f.startMin)}–${minuteLabel(f.endMin)}`});
+    });
+    blocks.sort((a,b) => a.start - b.start || a.end - b.end);
+    const shown = blocks.slice(0, 3);
+    const overflow = blocks.length - shown.length;
+    const blockHtml = shown.map(b => {
+      const top = clamp(((b.start - SCHEDULE_TRACK_START) / span) * 100, 0, 100);
+      const height = clamp(((b.end - b.start) / span) * 100, 4, 100);
+      return `<div class="ts-block is-${b.kind}" style="top:${top.toFixed(2)}%;height:${height.toFixed(2)}%" title="${esc(b.title)}">${esc(b.label)}</div>`;
+    }).join('');
+    const overflowHtml = overflow > 0
+      ? `<span class="ts-overflow" title="${esc(blocks.slice(3).map(b => b.title).join(' · '))}">+${overflow}</span>`
+      : '';
+    const label = isToday ? 'TODAY' : CAL_DAYS[day.getDay()];
+    cols.push(`<div class="ts-day${isToday ? ' is-today' : ''}"><div class="ts-day-label" title="${esc(formatCalendarDay(day))}"><b>${esc(label)}</b> ${day.getDate()}</div><div class="ts-track">${blockHtml}${overflowHtml}</div></div>`);
+  });
+  const emptyHtml = busyEvents.length === 0
+    ? '<div class="ts-empty">NO BUSY BLOCKS // FREE WINDOW OPEN</div>'
+    : '';
+  timestripBody.innerHTML = cols.join('') + emptyHtml;
+  if (tsCount) tsCount.textContent = `FOCUS ${pad2(schedule.length)} · BUSY ${pad2(busyEvents.length)}`;
+  if (exportPlanBtn) exportPlanBtn.disabled = schedule.length === 0;
+  if (calTimestrip) calTimestrip.setAttribute('aria-hidden', state.mapData ? 'false' : 'true');
+}
+
+function icsEscape(value){
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+function icsFold(line){
+  const enc = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
+  const parts = [];
+  let cur = '', bytes = 0;
+  for (const ch of String(line)){
+    const b = enc ? enc.encode(ch).length : ch.length;
+    if (bytes + b > 74){
+      parts.push(cur);
+      cur = '';
+      bytes = 0;
+    }
+    cur += ch;
+    bytes += b;
+  }
+  parts.push(cur);
+  return parts.join('\r\n ');
+}
+function icsUtcStamp(d){
+  return `${d.getUTCFullYear()}${pad2(d.getUTCMonth()+1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
+}
+function icsLocalStamp(dateKey, minutes){
+  const m = String(dateKey || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m || !Number.isFinite(Number(minutes))) return '';
+  const mins = clamp(Math.round(Number(minutes)), 0, 24*60 - 1);
+  return `${m[1]}${m[2]}${m[3]}T${pad2(Math.floor(mins/60))}${pad2(mins%60)}00`;
+}
+function exportFocusPlanICS(){
+  const schedule = Array.isArray(state.schedule) ? state.schedule : [];
+  if (!schedule.length || !state.mapData){
+    toast('NO PLAN TO EXPORT // MAP FIRST', 'warn');
+    return;
+  }
+  const byId = new Map(state.mapData.nodes.map(n => [n.id, n]));
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SYNAPSE//Focus Plan//EN','CALSCALE:GREGORIAN'];
+  const stamp = icsUtcStamp(new Date());
+  schedule.slice()
+    .sort((a,b) => String(a.dateKey).localeCompare(String(b.dateKey)) || (a.startMin - b.startMin))
+    .forEach(item => {
+      const dtStart = icsLocalStamp(item.dateKey, item.startMin);
+      const dtEnd = icsLocalStamp(item.dateKey, item.endMin);
+      if (!dtStart || !dtEnd) return;
+      const node = byId.get(item.nodeId) || {};
+      const label = String(item.label || node.label || 'Focus block').replace(/\s+/g, ' ').trim();
+      const nextAction = String(node.next_action || '').replace(/\s+/g, ' ').trim();
+      const score = Number(node.priority_score);
+      const desc = [
+        nextAction,
+        Number.isFinite(score) && score ? `Priority score ${score.toFixed(2)}` : 'Priority score n/a',
+        'Generated by SYNAPSE'
+      ].filter(Boolean).join(' · ');
+      const uidNode = String(item.nodeId).replace(/[^A-Za-z0-9_-]/g, '-');
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:synapse-${uidNode}-${item.dateKey}@local`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${icsEscape(`SYNAPSE: ${label}`)}`,
+        `DESCRIPTION:${icsEscape(desc)}`,
+        'END:VEVENT'
+      );
+    });
+  lines.push('END:VCALENDAR');
+  try{
+    const body = lines.map(icsFold).join('\r\n') + '\r\n';
+    const blob = new Blob([body], {type:'text/calendar;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'synapse-focus-plan.ics';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    toast(`${pad2(schedule.length)} EVENTS EXPORTED // GOOGLE CALENDAR READY`);
+  }catch(e){
+    toast('EXPORT FAILED // TRY AGAIN', 'warn');
+  }
+}
+
+function currentBrainLoad(){
+  if (!state.mapData || !Array.isArray(state.mapData.nodes)) return 0;
+  return state.mapData.nodes.reduce((sum, n) => n.id === 'you' ? sum : sum + (Number(n.urgency) || 0), 0);
+}
+function updateBrainLoad(animate=false){
+  const load = Math.round(currentBrainLoad() * 10) / 10;
+  const peak = Math.max(Number(state.brainLoadPeak) || 0, load);
+  state.brainLoadPeak = peak;
+  if (!brainLoadFill || !brainLoadValue || !brainLoadState) return;
+  const pct = peak > 0 ? clamp(load / peak * 100, 0, 100) : 0;
+  const word = load < 3.5 ? 'NOMINAL' : load < 7 ? 'ELEVATED' : 'CRITICAL';
+  brainLoadState.textContent = word;
+  brainLoadState.dataset.state = word.toLowerCase();
+  if (animate){
+    gsap.killTweensOf(brainLoadFill);
+    gsap.to(brainLoadFill, {width:`${pct}%`, duration:.8, ease:'power2.out'});
+    if (brainLoadNumTween) brainLoadNumTween.kill();
+    const proxy = {v:Number(brainLoadValue.textContent) || 0};
+    brainLoadNumTween = gsap.to(proxy, {v:load, duration:.8, ease:'power2.out', onUpdate(){ brainLoadValue.textContent = proxy.v.toFixed(1); }});
+  } else {
+    gsap.killTweensOf(brainLoadFill);
+    if (brainLoadNumTween){ brainLoadNumTween.kill(); brainLoadNumTween = null; }
+    gsap.set(brainLoadFill, {width:`${pct}%`});
+    brainLoadValue.textContent = load.toFixed(1);
+  }
+}
+
+function clearSession(){
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+function loadSessionData(){
+  let stored = null;
+  try{ stored = localStorage.getItem(SESSION_KEY); }catch(e){ return null; }
+  if (!stored) return null;
+  let raw = null;
+  try{ raw = JSON.parse(stored); }catch(e){ raw = null; }
+  const valid = raw && raw.v === 1 && raw.map && Array.isArray(raw.map.nodes) && raw.map.nodes.length >= 1 &&
+    Array.isArray(raw.map.links) && Array.isArray(raw.map.focus_path) && typeof raw.savedAt === 'number';
+  if (!valid){ clearSession(); return null; }
+  return raw;
+}
+function refreshResumeButton(){
+  if (!resumeBtn) return;
+  resumeBtn.hidden = !loadSessionData();
+}
+function saveSession(){
+  if (!state.mapData || !Array.isArray(state.mapData.nodes) || !state.mapData.nodes.length) return;
+  try{
+    const planEntries = [];
+    state.planCache.forEach((p, nodeId) => {
+      if (!p || !state.mapData.nodes.some(n => n.id === nodeId)) return;
+      planEntries.push([nodeId, {
+        steps: Array.isArray(p.steps) ? p.steps.map(s => ({text:String(s && s.text || ''), minutes:Number(s && s.minutes) || 25})) : [],
+        first_draft_title: String(p.first_draft_title || ''),
+        first_draft: String(p.first_draft || ''),
+        source: p.source === 'live' ? 'live' : 'cache',
+        checked: Array.isArray(p.checked) ? p.checked.map(Boolean) : []
+      }]);
+    });
+    const payload = {
+      v: 1,
+      savedAt: Date.now(),
+      input: String(state.currentInput || dumpInput.value || ''),
+      mode: state.mode === 'live' ? 'live' : 'demo',
+      map: {
+        nodes: state.mapData.nodes.map(n => ({
+          id: n.id, label: n.label, type: n.type, urgency: n.urgency, impact: n.impact,
+          priority_score: n.priority_score, priority_why: n.priority_why, deadline: n.deadline,
+          summary: n.summary, next_action: n.next_action, priorityScore: n.priorityScore,
+          blocking: n.blocking, priorityRing: n.priorityRing, priorityRank: n.priorityRank,
+          why: n.why, __calendar: !!n.__calendar
+        })),
+        links: state.mapData.links.map(l => ({
+          source: idOf(l.source), target: idOf(l.target),
+          reason: String(l.reason || 'Neural dependency'), calendar: !!l.calendar
+        })),
+        focus_path: state.mapData.focus_path.slice(),
+        insight: String(state.mapData.insight || '')
+      },
+      plans: planEntries,
+      schedule: state.schedule.map(s => ({
+        nodeId: s.nodeId, label: s.label, dateKey: s.dateKey,
+        startMin: s.startMin, endMin: s.endMin, minutes: s.minutes
+      })),
+      calendar: state.importedCalendarEvents
+        .filter(ev => ev && ev.start instanceof Date && !Number.isNaN(ev.start.getTime()))
+        .map(ev => ({
+          summary: String(ev.summary || ''),
+          startISO: ev.start.toISOString(),
+          endISO: ev.end instanceof Date && !Number.isNaN(ev.end.getTime()) ? ev.end.toISOString() : '',
+          allDay: !!ev.allDay,
+          description: String(ev.description || ''),
+          uid: String(ev.uid || '')
+        })),
+      calendarLines: state.calendarLines.slice(),
+      brainPeak: Math.max(0, Number(state.brainLoadPeak) || 0)
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+  }catch(e){}
+  refreshResumeButton();
+}
+async function restoreSession(){
+  if (state.initBusy) return;
+  const saved = loadSessionData();
+  if (!saved){
+    if (resumeBtn) resumeBtn.hidden = true;
+    toast('NO SESSION TO RESUME // MAP FIRST', 'warn');
+    return;
+  }
+  const runToken = ++state.runToken;
+  if (state.pipelineAbort){ state.pipelineAbort.abort(); state.pipelineAbort = null; }
+  setInitLoading(true);
+  coreStatus.textContent = 'SESSION // LOCAL RESTORE';
+  hideInsight(true);
+  closeInspector();
+  if (state.priorityView) setPriorityView(false, true);
+  closeUth();
+  resetRunState();
+  uthResetRows();
+  state.mapData = null;
+  state.currentInput = String(saved.input || dumpInput.value || SAMPLE_DUMP);
+  dumpInput.value = state.currentInput;
+  updateCharCount();
+  const events = [];
+  (Array.isArray(saved.calendar) ? saved.calendar : []).forEach(ev => {
+    if (!ev || typeof ev.startISO !== 'string') return;
+    const start = new Date(ev.startISO);
+    if (Number.isNaN(start.getTime())) return;
+    let end = null;
+    if (typeof ev.endISO === 'string' && ev.endISO){
+      const parsed = new Date(ev.endISO);
+      if (!Number.isNaN(parsed.getTime())) end = parsed;
+    }
+    events.push({
+      summary: String(ev.summary || 'Untitled event'),
+      start, end, allDay: !!ev.allDay,
+      description: String(ev.description || ''),
+      uid: String(ev.uid || '')
+    });
+  });
+  state.importedCalendarEvents = events;
+  state.calendarLines = Array.isArray(saved.calendarLines) ? saved.calendarLines.map(String) : [];
+  state.calendarSource = events.length ? 'session' : '';
+  if (importCalBtn) importCalBtn.classList.toggle('is-loaded', events.length > 0);
+  if (events.length) showCalendarChip(events.length);
+  state.planCache.clear();
+  state.planRequests.clear();
+  (Array.isArray(saved.plans) ? saved.plans : []).forEach(entry => {
+    if (!Array.isArray(entry) || entry.length < 2) return;
+    const nodeId = String(entry[0] || '');
+    const p = entry[1];
+    if (!nodeId || !p || typeof p !== 'object') return;
+    state.planCache.set(nodeId, {
+      steps: Array.isArray(p.steps) ? p.steps.map(s => ({text:String(s && s.text || ''), minutes:Number(s && s.minutes) || 25})) : [],
+      first_draft_title: String(p.first_draft_title || ''),
+      first_draft: String(p.first_draft || ''),
+      source: p.source === 'live' ? 'live' : 'cache',
+      checked: Array.isArray(p.checked) ? p.checked.map(Boolean) : [],
+      completeTimer: null
+    });
+  });
+  const savedMap = saved.map || {};
+  const baseNodes = (Array.isArray(savedMap.nodes) ? savedMap.nodes : []).filter(n => n && !n.__calendar);
+  const baseLinks = (Array.isArray(savedMap.links) ? savedMap.links : []).filter(l => l && !l.calendar);
+  let restored = normalizeMapData({nodes:baseNodes, links:baseLinks, focus_path:savedMap.focus_path, insight:savedMap.insight});
+  if (!restored){
+    clearSession();
+    refreshResumeButton();
+    setInitLoading(false);
+    toast('SESSION UNREADABLE // START A NEW MAP', 'warn');
+    return;
+  }
+  if (events.length) restored = injectCalendarNodes(restored, events);
+  restored = applyPriorityScores(restored);
+  const nodeIds = new Set(restored.nodes.map(n => n.id));
+  state.schedule = (Array.isArray(saved.schedule) ? saved.schedule : [])
+    .filter(s => s && nodeIds.has(s.nodeId) && /^\d{4}-\d{2}-\d{2}$/.test(String(s.dateKey || '')) &&
+      Number.isFinite(Number(s.startMin)) && Number.isFinite(Number(s.endMin)) && Number(s.endMin) > Number(s.startMin))
+    .map(s => ({
+      nodeId: String(s.nodeId), label: String(s.label || ''), dateKey: String(s.dateKey),
+      startMin: Number(s.startMin), endMin: Number(s.endMin),
+      minutes: Number(s.minutes) || (Number(s.endMin) - Number(s.startMin))
+    }));
+  state.brainLoadPeak = Math.max(0, Number(saved.brainPeak) || 0);
+  state.mode = saved.mode === 'live' ? 'live' : 'demo';
+  state.restoringSession = true;
+  try{
+    await revealMapShell(runToken);
+    if (runToken !== state.runToken) return;
+    applyMapState(restored, state.mode, events);
+    state.restoringSession = false;
+    configureGraphForMap();
+    preparePriorityForMap();
+    setInitLoading(false);
+    $('#sourceTag').textContent = events.length ? 'SOURCE // LOCAL SESSION + CALENDAR' : 'SOURCE // LOCAL SESSION';
+    setModeBadge(state.mode);
+    await growGraph();
+    if (runToken !== state.runToken) return;
+    let checkedCount = 0;
+    state.planCache.forEach(p => { checkedCount += (p.checked || []).filter(Boolean).length; });
+    const summaries = {
+      extractor: `Restored from local session — ${restored.nodes.length} threads`,
+      linker: `Restored from local session — ${restored.links.length} links`,
+      prioritizer: `Restored from local session — ${checkedCount} checked steps`,
+      planner: `Restored from local session — ${state.schedule.length} focus blocks`
+    };
+    ['extractor','linker','prioritizer','planner'].forEach(stage => {
+      setUthStage({stage, status:'done', source:'cache', ms:0, summary:summaries[stage]});
+    });
+    const totalEl = $('#uthTotal');
+    if (totalEl) totalEl.textContent = '—';
+    setModeBadge(state.mode);
+    openUth(true);
+    terminalBody.innerHTML = '';
+    $('#terminalStatus').textContent = 'CACHE_01';
+    await typeTerminalLine('session // local restore complete', 'complete');
+    await typeTerminalLine(`map // ${pad2(restored.nodes.length)} threads · ${pad2(restored.links.length)} links`);
+    await typeTerminalLine(`plan // ${pad2(state.schedule.length)} focus blocks · ${pad2(state.planCache.size)} cached plans`);
+    $('#terminalStatus').textContent = 'IDLE';
+    updateBrainLoad(false);
+    renderCalendarTimestrip();
+    saveSession();
+  }catch(e){
+    if (state.initBusy) setInitLoading(false);
+    toast('SESSION UNRESTORABLE // START A NEW MAP', 'warn');
+  }finally{
+    state.restoringSession = false;
+  }
+}
+
+/* ============================== MAP TRANSITION / RESET ============================== */
+function setIntroModeBadge(mode){
+  const el = $('#introModeBadge');
+  if (!el) return;
+  const m = mode === 'live' ? 'live' : 'demo';
+  el.dataset.mode = m;
+  $('#introModeBadgeText').textContent = m === 'live' ? 'LIVE' : 'DEMO';
+  el.title = m === 'live' ? 'Gemini key armed · live 4-agent pipeline ready' : 'No key · offline demo cache ready';
+}
+function setModeBadge(mode){
+  const m = mode === 'live' ? 'live' : 'demo';
+  const b = $('#modeBadge');
+  if (b){
+    b.dataset.mode = m;
+    b.title = m === 'live' ? 'Live pipeline · Gemini 2.0 Flash' : 'Demo mode · cached neural sample';
+  }
+  const t = $('#modeBadgeText');
+  if (t) t.textContent = m === 'live' ? 'LIVE' : 'DEMO';
+  const u = $('#uthMode');
+  if (u){ u.dataset.mode = m; u.textContent = m === 'live' ? 'LIVE' : 'DEMO'; }
+}
+function refreshModeBadges(){
+  setIntroModeBadge(CONFIG.apiKey ? 'live' : 'demo');
+  if (!state.mapData) setModeBadge(CONFIG.apiKey ? 'live' : 'demo');
+}
+
+/* ---------- UNDER THE HOOD ---------- */
+const UTH_DEFAULT_SUMMARY = {
+  extractor:'Awaiting brain dump.',
+  linker:'Awaiting extracted nodes.',
+  prioritizer:'Awaiting dependency graph.',
+  planner:'Awaiting ranked priorities.'
+};
+const UTH_PILL = {queued:'QUEUED', running:'RUNNING', done:'DONE', fallback:'FALLBACK', cache:'CACHE'};
+
+function killUthType(){
+  uthTypeTweens.forEach(el => {
+    if (el.__uthTween){ el.__uthTween.kill(); el.__uthTween = null; }
+  });
+  uthTypeTweens = [];
+}
+function uthTypeSummary(el, text){
+  if (!el) return;
+  if (el.__uthTween){ el.__uthTween.kill(); el.__uthTween = null; }
+  if (!uthTypeTweens.includes(el)) uthTypeTweens.push(el);
+  el.textContent = '';
+  const proxy = {n:0};
+  el.__uthTween = gsap.to(proxy,{
+    n:text.length,
+    duration:Math.max(.25, Math.min(1, text.length * .012)),
+    ease:'none',
+    onUpdate(){ el.textContent = text.slice(0, Math.floor(proxy.n)); },
+    onComplete(){ el.textContent = text; el.__uthTween = null; }
+  });
+}
+function updateUthTotals(){
+  let total = 0, resolved = 0;
+  $$('#uthPanel .uth-row').forEach(row => {
+    total += Number(row.dataset.ms) || 0;
+    if (['done','fallback','cache'].includes(row.dataset.status)) resolved++;
+  });
+  const t = $('#uthTotal');
+  if (t) t.textContent = total ? `${total} ms` : '—';
+  const c = $('#uthClock');
+  if (c) c.textContent = `${resolved}/4 RESOLVED`;
+}
+function uthResetRows(){
+  killUthType();
+  $$('#uthPanel .uth-row').forEach(row => {
+    const stage = row.dataset.stage;
+    row.dataset.status = 'queued';
+    row.dataset.ms = '';
+    gsap.killTweensOf(row);
+    gsap.killTweensOf(row.querySelector('.uth-dot'));
+    row.style.borderLeftColor = '';
+    row.style.backgroundColor = '';
+    const pill = row.querySelector('.uth-pill');
+    const ms = row.querySelector('.uth-ms');
+    const summary = row.querySelector('.uth-summary');
+    if (pill) pill.textContent = 'QUEUED';
+    if (ms) ms.textContent = '—';
+    if (summary) summary.textContent = UTH_DEFAULT_SUMMARY[stage] || 'Awaiting pipeline.';
+  });
+  $$('#uthBtn .uth-dots i').forEach(d => { d.dataset.state = 'idle'; });
+  const t = $('#uthTotal');
+  if (t) t.textContent = '—';
+  const c = $('#uthClock');
+  if (c) c.textContent = 'IDLE';
+}
+function setUthStage(ev){
+  if (!ev || !ev.stage) return;
+  const row = $(`#uthPanel .uth-row[data-stage="${ev.stage}"]`);
+  if (!row) return;
+  const status = ev.status === 'done' && ev.source === 'cache' ? 'cache' : ev.status;
+  const pill = row.querySelector('.uth-pill');
+  const msEl = row.querySelector('.uth-ms');
+  const sumEl = row.querySelector('.uth-summary');
+  const dot = $(`#uthBtn .uth-dots i[data-stage="${ev.stage}"]`);
+  row.dataset.status = status;
+  if (dot) dot.dataset.state = status;
+  if (pill) pill.textContent = UTH_PILL[status] || 'QUEUED';
+  if (status === 'running'){
+    if (msEl) msEl.textContent = '—';
+    if (sumEl && (!sumEl.textContent || sumEl.textContent === UTH_DEFAULT_SUMMARY[ev.stage])) sumEl.textContent = 'Streaming agent output…';
+    gsap.killTweensOf(row);
+    gsap.fromTo(row,{borderLeftColor:'rgba(34,211,238,.35)'},{borderLeftColor:'rgba(34,211,238,.98)',duration:.55,repeat:-1,yoyo:true,ease:'sine.inOut'});
+    gsap.fromTo(row.querySelector('.uth-dot'),{scale:.7,opacity:.4},{scale:1.18,opacity:1,duration:.5,repeat:-1,yoyo:true,ease:'sine.inOut'});
+  } else {
+    const ms = Math.max(0, Number(ev.ms) || 0);
+    row.dataset.ms = ms ? String(ms) : '';
+    gsap.killTweensOf(row);
+    gsap.killTweensOf(row.querySelector('.uth-dot'));
+    gsap.set(row.querySelector('.uth-dot'),{scale:1,opacity:1});
+    row.style.borderLeftColor = status === 'fallback' ? 'rgba(251,191,36,.92)' : status === 'done' ? 'rgba(110,231,160,.85)' : 'rgba(103,232,249,.75)';
+    if (msEl) msEl.textContent = ms ? `${ms} ms` : '—';
+    if (ev.summary) uthTypeSummary(sumEl, ev.summary);
+    gsap.fromTo(row,{backgroundColor:'rgba(34,211,238,.11)'},{backgroundColor:'rgba(34,211,238,.02)',duration:.65,ease:'power2.out'});
+  }
+  updateUthTotals();
+}
+function openUth(force = false){
+  if ((!state.mapActive && !force) || state.uthOpen) return;
+  if (state.inspectorOpen) closeInspector();
+  state.uthOpen = true;
+  uthPanel.setAttribute('aria-hidden','false');
+  uthPanel.style.visibility = 'visible';
+  uthPanel.style.pointerEvents = 'auto';
+  if (uthBtn){ uthBtn.setAttribute('aria-pressed','true'); uthBtn.classList.add('is-active'); }
+  gsap.killTweensOf(uthPanel);
+  gsap.fromTo(uthPanel,{autoAlpha:0,x:26},{autoAlpha:1,x:0,duration:.45,ease:'power3.out'});
+}
+function closeUth(){
+  if (!state.uthOpen) return;
+  state.uthOpen = false;
+  uthPanel.setAttribute('aria-hidden','true');
+  uthPanel.style.pointerEvents = 'none';
+  if (uthBtn){ uthBtn.setAttribute('aria-pressed','false'); uthBtn.classList.remove('is-active'); }
+  gsap.killTweensOf(uthPanel);
+  gsap.to(uthPanel,{autoAlpha:0,x:18,duration:.25,ease:'power2.in',onComplete(){ uthPanel.style.visibility = 'hidden'; }});
+}
+function toggleUth(){
+  if (state.uthOpen) closeUth(); else openUth();
+}
+
+/* ---------- MAP SHELL / RUN FLOW ---------- */
+async function revealMapShell(token){
+  createGraph();
+  if (graph){
+    graph.graphData({nodes:[],links:[]});
+    graph.cameraPosition({x:0,y:0,z:190},{x:0,y:0,z:0},0);
+    if (graph.controls()) graph.controls().autoRotate = true;
+  }
+  state.revealedIds.clear();
+  updateCounters(0,0);
   $('#map').setAttribute('aria-hidden','false');
   gsap.set(mapEl,{visibility:'visible',autoAlpha:0});
-  gsap.set(['#hud','#mapControls','#sourceTag','#terminal','#focusBtn','#orbitHint','#legend'],{autoAlpha:0});
+  gsap.set(['#hud','#mapControls','#sourceTag','#terminal','#calTimestrip','#focusBtn','#orbitHint','#legend'],{autoAlpha:0});
   gsap.set('#hud',{y:-10}); gsap.set('#mapControls',{y:-8}); gsap.set('#terminal',{y:14}); gsap.set('#focusBtn',{y:10}); gsap.set('#legend',{y:8}); gsap.set('#sourceTag',{y:-6});
   const tl = gsap.timeline();
   tl.to(mapEl,{autoAlpha:1,duration:.8,ease:'power2.out'},0)
@@ -2632,87 +4309,176 @@ async function showMap(){
     .to('#mapControls',{autoAlpha:1,y:0,duration:.45,ease:'power3.out'},.5)
     .to('#sourceTag',{autoAlpha:1,y:0,duration:.4},.55)
     .to('#terminal',{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},.55)
+    .to('#calTimestrip',{autoAlpha:1,duration:.5,ease:'power3.out'},.58)
     .to('#focusBtn',{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},.6)
     .to('#orbitHint',{autoAlpha:1,duration:.45},.68)
     .to('#legend',{autoAlpha:1,y:0,duration:.45},.72)
-    .add(()=>{ introEl.style.visibility='hidden'; introEl.setAttribute('aria-hidden','true'); destroyVanta(); state.mapActive = true; },.92);
-  setTimeout(()=>{
-    const gp = growGraph();
-    runTerminal(gp);
-  }, 720);
+    .add(()=>{
+      if (token !== state.runToken) return;
+      introEl.style.visibility='hidden'; introEl.setAttribute('aria-hidden','true'); destroyVanta(); state.mapActive = true;
+    },.92);
+  await sleep(980);
 }
-async function initializeMapping(){
-  if (state.initBusy) return;
-  const text = dumpInput.value.trim();
-  if (!text){
-    gsap.fromTo('#inputPanel',{x:-7},{x:0,duration:.45,ease:'elastic.out(1,.28)'});
-    dumpInput.focus();
-    return;
-  }
-  const calendarEvents = activeCalendarEvents();
-  const stripped = stripImportedCalendarLines(text);
-  const analysisText = stripped || 'Imported calendar events for the next two weeks.';
-  state.currentInput = text;
-  setInitLoading(true);
-  let data = null, mode = 'cached', apiFailed = false;
-  if (CONFIG.apiKey){
-    coreStatus.textContent = 'CORE LINK // SYNCHRONIZING';
-    data = await queryAI(analysisText);
-    if (data) mode = 'live'; else { apiFailed = true; coreStatus.textContent = 'CORE LINK // CACHED FALLBACK'; }
+function applyMapState(normalized, mode, calendarEvents){
+  state.mapData = normalized;
+  state.mode = mode === 'live' ? 'live' : 'demo';
+  state.focusPath = normalized.focus_path;
+  state.focusIndex = new Map(normalized.focus_path.slice(1).map((id,i)=>[id,i+1]));
+  setModeBadge(state.mode);
+  const clean = stripImportedCalendarLines(state.currentInput || '');
+  const baseSource = state.mode === 'live' ? 'SOURCE // LIVE MODEL' : (isSampleDump(clean) ? 'SOURCE // SAMPLE_047' : 'SOURCE // USER_DUMP');
+  $('#sourceTag').textContent = calendarEvents && calendarEvents.length ? `${baseSource} + CALENDAR` : baseSource;
+  const calEvents = Array.isArray(calendarEvents) ? calendarEvents : state.importedCalendarEvents;
+  if (state.restoringSession){
+    updateBrainLoad(false);
   } else {
-    await sleep(520);
+    state.brainLoadPeak = 0;
+    buildFocusSchedule(normalized, calEvents);
+    updateBrainLoad(true);
   }
-  if (!data){
-    data = isSampleDump(analysisText) ? JSON.parse(JSON.stringify(CACHED_MAP)) : localAnalyze(analysisText);
-    mode = 'cached';
-  }
-  let normalized = normalizeMapData(data) || normalizeMapData(JSON.parse(JSON.stringify(CACHED_MAP)));
-  if (calendarEvents.length) normalized = injectCalendarNodes(normalized, calendarEvents);
-  normalized = applyPriorityScores(normalized);
-  if (draftTypingTween){ draftTypingTween.kill(); draftTypingTween = null; }
+  renderCalendarTimestrip();
+  saveSession();
+}
+function resetRunState(){
   state.planLoadToken++;
   state.planCache.clear();
   state.planRequests.clear();
+  state.schedule = [];
+  state.restoringSession = false;
   state.completingNodeId = null;
-  state.mapData = normalized;
-  state.mode = mode;
-  state.focusPath = normalized.focus_path;
-  state.focusIndex = new Map(normalized.focus_path.slice(1).map((id,i)=>[id,i+1]));
   state.selectedNodeId = null;
   state.neighborIds.clear();
   state.focusRevealed.clear();
+  state.growthComplete = false;
+  state.focusRunning = false;
+  state.revealedIds.clear();
+  if (draftTypingTween){ draftTypingTween.kill(); draftTypingTween = null; }
+  if (activeTermTween) activeTermTween.kill();
+  inspector.style.visibility = 'hidden';
+  gsap.set(inspector,{autoAlpha:0,x:36});
   state.growthToken++;
   state.terminalToken++;
   state.focusToken++;
-  if (activeTermTween) activeTermTween.kill();
   focusBtn.disabled = true;
   focusBtn.classList.remove('ready');
   focusLabel.textContent = 'FOCUS PATH';
   focusSub.textContent = 'AUTO SEQUENCE';
-  setModeBadge(mode);
-  const sourceLabel = mode === 'live' ? 'SOURCE // LIVE MODEL' : (isSampleDump(analysisText) ? 'SOURCE // SAMPLE_047' : 'SOURCE // USER_DUMP');
-  $('#sourceTag').textContent = calendarEvents.length ? `${sourceLabel} + CALENDAR` : sourceLabel;
+  if (priorityBtn){
+    priorityBtn.disabled = true;
+    priorityBtn.classList.remove('is-active','ready');
+    priorityBtn.setAttribute('aria-pressed','false');
+  }
+  if (priorityState) priorityState.textContent = 'ORBIT LOCK // STANDBY';
+  if (top5Panel) top5Panel.classList.remove('is-live');
+}
+async function startBrainMap(demo){
+  if (state.initBusy) return;
+
+  if (demo){
+    state.calendarLines = [];
+    state.importedCalendarEvents = [];
+    state.calendarSource = '';
+    dumpInput.value = SAMPLE_DUMP;
+    updateCharCount();
+    applyCalendarEvents(buildSampleCalendarEvents(), {source:'sample'});
+  } else {
+    if (!CONFIG.apiKey){
+      toast('GEMINI KEY REQUIRED // OPENING SETTINGS','warn');
+      openSettings();
+      return;
+    }
+    if (!dumpInput.value.trim()){
+      gsap.fromTo('#inputPanel',{x:-7},{x:0,duration:.45,ease:'elastic.out(1,.28)'});
+      dumpInput.focus();
+      return;
+    }
+  }
+
+  const text = dumpInput.value;
+  const calendarEvents = activeCalendarEvents();
+  const analysisText = stripImportedCalendarLines(text) || 'Imported calendar events for the next two weeks.';
+  const runToken = ++state.runToken;
+  state.currentInput = text;
+  if (state.pipelineAbort){ state.pipelineAbort.abort(); state.pipelineAbort = null; }
+  const pipelineAbort = new AbortController();
+  state.pipelineAbort = pipelineAbort;
+  const budgetTimer = setTimeout(() => pipelineAbort.abort(), 30000);
+  setInitLoading(true);
+  coreStatus.textContent = demo ? 'DEMO // CACHED NEURAL SAMPLE' : 'GEMINI LINK // 4-AGENT PIPELINE';
+
   hideInsight(true);
   closeInspector();
-  inspector.style.visibility = 'hidden';
-  gsap.set(inspector,{autoAlpha:0,x:36});
+  if (state.priorityView) setPriorityView(false, true);
+  closeUth();
+  resetRunState();
+  state.mapData = null;
+  state.mode = demo ? 'demo' : 'live';
+  setModeBadge(state.mode);
+  uthResetRows();
+  terminalBody.innerHTML = '';
+  $('#terminalStatus').textContent = demo ? 'DEMO_01' : 'LINK_01';
+  $('#sourceTag').textContent = demo ? 'SOURCE // DEMO CACHE + CALENDAR' : 'SOURCE // GEMINI PIPELINE';
+
   await document.fonts.ready;
-  createGraph();
-  configureGraphForMap();
-  preparePriorityForMap();
-  setInitLoading(false);
-  showMap();
-  if (apiFailed) setTimeout(()=>toast('CORE LINK FAILED // CACHED ROUTE ACTIVE','warn'), 1600);
+  if (runToken !== state.runToken) return;
+  await revealMapShell(runToken);
+  if (runToken !== state.runToken) return;
+  openUth(true);
+
+  const pipelinePromise = runAgentPipeline(analysisText, {
+    demo,
+    signal: pipelineAbort.signal,
+    onStage: ev => { if (runToken === state.runToken) setUthStage(ev); }
+  });
+
+  if (demo){
+    let provisional = normalizeMapData(cloneCachedMap());
+    if (calendarEvents.length) provisional = injectCalendarNodes(provisional, calendarEvents);
+    provisional = applyPriorityScores(provisional);
+    applyMapState(provisional, 'demo', calendarEvents);
+    configureGraphForMap();
+    preparePriorityForMap();
+    const gp = growGraph();
+    runTerminal(gp);
+  }
+
+  let result = null;
+  try{ result = await pipelinePromise; }catch(e){ result = null; }
+  clearTimeout(budgetTimer);
+  if (runToken !== state.runToken) return;
+
+  if (!demo){
+    let normalized = result && result.mapData ? result.mapData : normalizeMapData(cloneCachedMap());
+    if (!normalized) normalized = normalizeMapData(cloneCachedMap());
+    if (calendarEvents.length) normalized = injectCalendarNodes(normalized, calendarEvents);
+    normalized = applyPriorityScores(normalized);
+    applyMapState(normalized, result ? result.mode : 'demo', calendarEvents);
+    configureGraphForMap();
+    preparePriorityForMap();
+    setInitLoading(false);
+    const gp = growGraph();
+    runTerminal(gp);
+    if (result && result.mode === 'demo') setTimeout(()=>{ if (runToken === state.runToken) toast('LIVE PIPELINE DEGRADED // CACHED FALLBACK ACTIVE','warn'); }, 1700);
+  } else {
+    applyMapState(state.mapData, 'demo', calendarEvents);
+    setInitLoading(false);
+  }
 }
+function initializeMapping(){ return startBrainMap(false); }
+function startDemoRun(){ return startBrainMap(true); }
 function resetToIntro(){
+  state.runToken++;
   state.growthToken++;
   state.terminalToken++;
   state.focusToken++;
+  if (state.pipelineAbort){ state.pipelineAbort.abort(); state.pipelineAbort = null; }
   if (activeTermTween) activeTermTween.kill();
   if (state.pulse){ gsap.killTweensOf(state.pulse.position); gsap.killTweensOf(state.pulse.scale); state.pulse.visible = false; }
   hideInsight(true);
   closeInspector();
   if (state.priorityView) setPriorityView(false,true);
+  closeUth();
+  uthResetRows();
   if (priorityBtn){
     priorityBtn.disabled = true;
     priorityBtn.classList.remove('is-active','ready');
@@ -2723,6 +4489,25 @@ function resetToIntro(){
   state.mapActive = false;
   state.growthComplete = false;
   state.focusRunning = false;
+  state.mapData = null;
+  state.selectedNodeId = null;
+  state.neighborIds.clear();
+  state.revealedIds.clear();
+  state.planLoadToken++;
+  state.planCache.clear();
+  state.planRequests.clear();
+  state.schedule = [];
+  state.brainLoadPeak = 0;
+  clearSession();
+  refreshResumeButton();
+  renderCalendarTimestrip();
+  updateBrainLoad(false);
+  if (calTimestrip){ calTimestrip.setAttribute('aria-hidden','true'); gsap.set(calTimestrip,{autoAlpha:0}); }
+  if (state.initBusy) setInitLoading(false);
+  if (graph){ graph.graphData({nodes:[],links:[]}); graph.controls().autoRotate = false; }
+  updateCounters(0,0);
+  setModeBadge(CONFIG.apiKey ? 'live' : 'demo');
+  $('#sourceTag').textContent = 'SOURCE // SAMPLE_047';
   gsap.to(mapEl,{autoAlpha:0,duration:.55,ease:'power2.inOut'});
   gsap.set(introEl,{visibility:'visible',autoAlpha:0});
   introEl.setAttribute('aria-hidden','false');
@@ -2747,16 +4532,14 @@ function resetToIntro(){
 function openSettings(){
   if (settingsOpen) return;
   settingsOpen = true;
-  $('#cfgBase').value = CONFIG.baseURL;
   $('#cfgKey').value = CONFIG.apiKey;
-  $('#cfgModel').value = CONFIG.model;
   settingsOverlay.style.visibility = 'visible';
   settingsOverlay.style.pointerEvents = 'auto';
   settingsOverlay.setAttribute('aria-hidden','false');
   gsap.killTweensOf(settingsOverlay);
   gsap.to(settingsOverlay,{autoAlpha:1,duration:.28,ease:'power2.out'});
   gsap.fromTo('.settings-modal',{autoAlpha:0,y:16,scale:.97},{autoAlpha:1,y:0,scale:1,duration:.4,ease:'power3.out'});
-  setTimeout(()=>$('#cfgBase').focus(),180);
+  setTimeout(()=>$('#cfgKey').focus(),180);
 }
 function closeSettings(){
   if (!settingsOpen) return;
@@ -2775,6 +4558,14 @@ function initLenis(){
 function bindEvents(){
   dumpInput.addEventListener('input', updateCharCount);
   $('#initBtn').addEventListener('click', initializeMapping);
+  $('#demoBtn').addEventListener('click', startDemoRun);
+  if (resumeBtn) resumeBtn.addEventListener('click', ()=>{
+    if (state.initBusy) return;
+    restoreSession();
+  });
+  if (exportPlanBtn) exportPlanBtn.addEventListener('click', exportFocusPlanICS);
+  if (uthBtn) uthBtn.addEventListener('click', toggleUth);
+  $('#uthClose').addEventListener('click', closeUth);
   if (importCalBtn) importCalBtn.addEventListener('click', ()=>{
     if (state.initBusy) return;
     icsInput.value = '';
@@ -2802,7 +4593,10 @@ function bindEvents(){
   });
   $('#closeInspector').addEventListener('click', closeInspector);
   inspectorContent.addEventListener('change', e => {
-    if (e.target.classList?.contains('plan-check')) handlePlanToggle(e.target);
+    if (e.target.classList?.contains('plan-check')){
+      handlePlanToggle(e.target);
+      saveSession();
+    }
   });
   inspectorContent.addEventListener('click', e => {
     if (e.target.closest('#executeDraft')) executeDraftForSelected();
@@ -2820,18 +4614,17 @@ function bindEvents(){
   $('#settingsCancel').addEventListener('click', closeSettings);
   settingsOverlay.addEventListener('click', e => { if (e.target === settingsOverlay) closeSettings(); });
   $('#settingsReset').addEventListener('click', ()=>{
-    $('#cfgBase').value = 'https://api.openai.com/v1';
     $('#cfgKey').value = '';
-    $('#cfgModel').value = 'gpt-4o-mini';
+    setTimeout(()=>$('#cfgKey').focus(), 40);
   });
   $('#settingsForm').addEventListener('submit', e => {
     e.preventDefault();
-    CONFIG.baseURL = $('#cfgBase').value.trim() || 'https://api.openai.com/v1';
     CONFIG.apiKey = $('#cfgKey').value.trim();
-    CONFIG.model = $('#cfgModel').value.trim() || 'gpt-4o-mini';
+    CONFIG.model = GEMINI_MODEL;
     persistConfig();
     closeSettings();
-    toast(CONFIG.apiKey ? 'CONFIG SAVED // LIVE ROUTE ARMED' : 'CONFIG SAVED // CACHED ROUTE ACTIVE');
+    refreshModeBadges();
+    toast(CONFIG.apiKey ? 'GEMINI KEY SAVED // LIVE ROUTE ARMED' : 'KEY REMOVED // DEMO CACHE ACTIVE');
   });
   window.addEventListener('resize', ()=>{
     if (graph){ graph.width(window.innerWidth).height(window.innerHeight); }
@@ -2840,6 +4633,7 @@ function bindEvents(){
     if (e.key === 'Escape'){
       if (settingsOpen){ closeSettings(); return; }
       if (state.insightOpen){ hideInsight(false); return; }
+      if (state.uthOpen){ closeUth(); return; }
       if (state.inspectorOpen){ closeInspector(); return; }
     }
     if (e.key.toLowerCase() === 'f' && state.mapActive && !settingsOpen && !state.insightOpen && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
@@ -2849,18 +4643,230 @@ function bindEvents(){
       e.preventDefault();
       setPriorityView(!state.priorityView);
     }
+    if (e.key.toLowerCase() === 'u' && state.mapActive && !settingsOpen && !state.insightOpen && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
+      e.preventDefault();
+      toggleUth();
+    }
   });
 }
+
+/* ============================== PHASE 3 // SOUND · HOW · DECLUTTER ============================== */
+const SOUND_KEY = 'synapse.sound.v1';
+const sfx = {
+  ctx:null, master:null, on:true,
+  ensure(){
+    if (this.ctx){
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+      return this.ctx;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = .05;
+    this.master.connect(this.ctx.destination);
+    return this.ctx;
+  },
+  tone(freq, dur=.08, type='sine', when=0, vol=1){
+    if (!this.on) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + when;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    osc.connect(g).connect(this.master);
+    osc.start(t0);
+    osc.stop(t0 + dur + .03);
+  },
+  click(){ this.tone(880,.05,'triangle',0,.7); },
+  tick(){ this.tone(1320,.04,'square',0,.32); },
+  chime(){ this.tone(660,.15,'sine',0,.6); this.tone(990,.2,'sine',.07,.5); },
+  done(){ this.tone(523,.16,'sine',0,.55); this.tone(784,.18,'sine',.09,.45); this.tone(1046,.3,'sine',.18,.4); }
+};
+function loadSoundPref(){
+  try { sfx.on = localStorage.getItem(SOUND_KEY) !== '0'; } catch(_){ sfx.on = true; }
+}
+function persistSoundPref(){
+  try { localStorage.setItem(SOUND_KEY, sfx.on ? '1' : '0'); } catch(_){}
+}
+function updateSoundButtons(){
+  ['#soundBtn','#soundBtnMap'].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.classList.toggle('is-muted', !sfx.on);
+    el.setAttribute('aria-pressed', String(sfx.on));
+    el.setAttribute('aria-label', sfx.on ? 'Mute sound' : 'Unmute sound');
+    el.title = sfx.on ? 'Sound on' : 'Sound muted';
+  });
+}
+function toggleSound(){
+  sfx.on = !sfx.on;
+  persistSoundPref();
+  updateSoundButtons();
+  if (sfx.on){ sfx.ensure(); sfx.chime(); }
+  toast(sfx.on ? 'AUDIO // ON' : 'AUDIO // MUTED');
+}
+
+let howOpen = false, howOpener = null;
+function openHow(opener){
+  const ov = $('#howOverlay');
+  if (!ov || howOpen) return;
+  howOpen = true;
+  howOpener = opener || document.activeElement;
+  ov.classList.add('is-open');
+  ov.setAttribute('aria-hidden','false');
+  const reduce = prefersReducedMotion();
+  const dur = reduce ? .01 : .3;
+  const card = $('.how-card', ov);
+  gsap.killTweensOf(ov);
+  gsap.fromTo(ov,{autoAlpha:0},{autoAlpha:1,duration:dur,ease:'power2.out'});
+  if (card && !reduce) gsap.fromTo(card,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.42,ease:'power3.out',delay:.04});
+  sfx.chime();
+  setTimeout(()=>{ const c = $('#howClose'); if (c) c.focus({preventScroll:true}); }, 40);
+}
+function closeHow(){
+  const ov = $('#howOverlay');
+  if (!ov || !howOpen) return;
+  howOpen = false;
+  ov.classList.remove('is-open');
+  ov.setAttribute('aria-hidden','true');
+  gsap.killTweensOf(ov);
+  gsap.set(ov,{autoAlpha:0});
+  if (howOpener && document.contains(howOpener)){
+    try { howOpener.focus({preventScroll:true}); } catch(_){}
+  }
+  howOpener = null;
+}
+function wirePhase3Ui(){
+  $('#howBtn')?.addEventListener('click', e => openHow(e.currentTarget));
+  $('#howBtnMap')?.addEventListener('click', e => openHow(e.currentTarget));
+  $('#howClose')?.addEventListener('click', closeHow);
+  $('#howOverlay')?.addEventListener('click', e => { if (e.target === e.currentTarget) closeHow(); });
+  $('#soundBtn')?.addEventListener('click', toggleSound);
+  $('#soundBtnMap')?.addEventListener('click', toggleSound);
+  document.addEventListener('keydown', e => {
+    if (!howOpen) return;
+    if (e.key === 'Escape' || e.key === 'Esc'){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeHow();
+    }
+  }, true);
+  const cueTargets = '#initBtn,#demoBtn,#resumeBtn,#howBtn,#howBtnMap,#introSettings,#mapSettings,#newDump';
+  document.addEventListener('click', e => {
+    const btn = e.target.closest ? e.target.closest('button') : null;
+    if (btn && btn.matches(cueTargets)) sfx.click();
+  }, true);
+  window.addEventListener('pointerdown', () => { if (sfx.on) sfx.ensure(); }, {once:true});
+}
+
+function startSoundObservers(){
+  if (!('MutationObserver' in window)) return;
+  const uth = $('#uthPanel');
+  if (uth){
+    const prev = new Map();
+    uth.querySelectorAll('[data-status]').forEach(el => prev.set(el, el.getAttribute('data-status')));
+    new MutationObserver(muts => {
+      muts.forEach(m => {
+        if (m.type !== 'attributes' || !m.target.getAttribute) return;
+        const el = m.target, val = el.getAttribute('data-status');
+        if (!val || prev.get(el) === val) return;
+        prev.set(el, val);
+        if (val === 'running') sfx.tick();
+        else if (val === 'done' || val === 'cache') sfx.chime();
+      });
+    }).observe(uth, {attributes:true, attributeFilter:['data-status'], subtree:true});
+  }
+  const term = $('#terminalBody');
+  if (term){
+    new MutationObserver(muts => {
+      for (const m of muts){
+        const hit = (m.type === 'attributes' && m.target.classList?.contains('term-caret'))
+          || Array.from(m.addedNodes || []).some(n => n.nodeType === 1 && (n.classList?.contains('term-caret') || n.querySelector?.('.term-caret')));
+        if (hit){ sfx.done(); return; }
+      }
+    }).observe(term, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+  }
+  const focusButton = $('#focusBtn');
+  if (focusButton){
+    new MutationObserver(() => { if (focusButton.classList.contains('ready')) sfx.chime(); })
+      .observe(focusButton, {attributes:true, attributeFilter:['class']});
+  }
+}
+
+const MAX_VISIBLE_LABELS = 18;
+let declutterRAF = 0, declutterFrame = 0;
+function labelScreenBox(node){
+  const obj = node && node.__obj;
+  if (!graph || !obj || !obj.userData || !obj.userData.label) return null;
+  const radius = obj.userData.radius || 4;
+  const cx = node.x || 0, cy = node.y || 0, cz = node.z || 0;
+  const p = graph.graph2ScreenCoords(cx, cy, cz);
+  const q = graph.graph2ScreenCoords(cx, cy - (radius + 6.5), cz);
+  if (!p || !q || !isFinite(p.x) || !isFinite(p.y) || !isFinite(q.x) || !isFinite(q.y)) return null;
+  const ppu = Math.abs(q.y - p.y) / (radius + 6.5);
+  if (!isFinite(ppu) || ppu <= 0) return null;
+  return {node, label:obj.userData.label, x:q.x, y:q.y, hw:24 * ppu + 5, hh:5.25 * ppu + 2.5};
+}
+function declutterLabels(){
+  if (!graph || !state.mapActive || !state.mapData || !state.mapData.nodes) return;
+  const sel = state.selectedNodeId;
+  const boxes = [];
+  for (const n of state.mapData.nodes){
+    if (n.id !== 'you' && !n.__obj) continue;
+    const b = labelScreenBox(n);
+    if (b) boxes.push(b);
+  }
+  if (!boxes.length) return;
+  boxes.forEach(b => { b.label.visible = true; });
+  const forced = b => b.node.id === 'you' || b.node.id === sel || (state.neighborIds && state.neighborIds.has(b.node.id));
+  boxes.sort((a,b) =>
+    (forced(b) ? 1 : 0) - (forced(a) ? 1 : 0)
+    || (b.node.__critical ? 1 : 0) - (a.node.__critical ? 1 : 0)
+    || (b.node.priorityScore || 0) - (a.node.priorityScore || 0));
+  const placed = [];
+  for (const b of boxes){
+    if (b.x < -80 || b.x > window.innerWidth + 80 || b.y < -80 || b.y > window.innerHeight + 80){
+      if (!forced(b)) b.label.visible = false;
+      continue;
+    }
+    const clash = placed.some(p => Math.abs(p.x - b.x) < p.hw + b.hw && Math.abs(p.y - b.y) < p.hh + b.hh);
+    if (clash && !forced(b)){ b.label.visible = false; continue; }
+    if (placed.length >= MAX_VISIBLE_LABELS && !forced(b)){ b.label.visible = false; continue; }
+    placed.push(b);
+  }
+}
+function startLabelDeclutter(){
+  if (declutterRAF) return;
+  const tick = () => {
+    declutterFrame++;
+    if (declutterFrame % 6 === 0 && state.mapActive && graph){
+      try { declutterLabels(); } catch(_){}
+    }
+    declutterRAF = requestAnimationFrame(tick);
+  };
+  declutterRAF = requestAnimationFrame(tick);
+}
+
+loadSoundPref();
+updateSoundButtons();
+wirePhase3Ui();
+startSoundObservers();
 
 /* ============================== BOOT ============================== */
 function boot(){
   loadConfig();
   dumpInput.value = SAMPLE_DUMP;
   updateCharCount();
-  setModeBadge('cached');
+  refreshModeBadges();
   animateClock();
   setInterval(animateClock, 1000);
   bindEvents();
+  refreshResumeButton();
   initLenis();
   initVanta();
   initShiny();
