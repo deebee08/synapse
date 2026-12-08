@@ -1,5 +1,7 @@
 # SYNAPSE
 
+**Live for judges:** https://deebee08.github.io/synapse/
+
 SYNAPSE turns a messy brain dump into a live 3D neural map of tasks, people, and deadlines — then into a plan you can run. A four-agent Gemini pipeline extracts threads, links dependencies, ranks priorities, and schedules a focus path around your real calendar.
 
 Built as a single `index.html` at the Berkeley AI Builders Hackathon (Dec 4, 2026), then upgraded for the final submission without changing the core concept.
