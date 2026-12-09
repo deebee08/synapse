@@ -3425,6 +3425,7 @@ function applyNodeFocus(){
 function handleNodeClick(node){
   if (!node || !state.growthComplete || state.focusRunning || state.insightOpen) return;
   if (state.uthOpen) closeUth();
+  hideCoach();
   const data = state.mapData.nodes.find(n=>n.id===node.id) || node;
   if (data.__completing) return;
   state.selectedNodeId = data.id;

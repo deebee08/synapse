@@ -40,7 +40,7 @@ All changes since the hackathon baseline tag `hackathon-v1` (`c51c244`). The app
 ## Verification
 
 - Static only, per the final testing constraint: no browser/CDP/headless run.
-- Main inline script parses cleanly with `vm.Script` (4,273 lines); CSS braces balanced (727/727); no duplicate element IDs; all required IDs present exactly once.
+- Main inline script parses cleanly with `vm.Script` (4,274 lines); CSS braces balanced (727/727); no duplicate element IDs; all required IDs present exactly once.
 - `console.` count: 0. Hard-coded API-key pattern count: 0. `openai` references: 0. API key never placed in a URL.
 - External script tags remain the approved CDN set only: Tailwind, Three.js, 3d-force-graph, GSAP, Vanta, Lenis.
 - Demo path audited at source level: `runAgentPipeline({demo:true})` returns the cached map and simulated stage timings before any network call; the sample calendar and cached plans require no key.
