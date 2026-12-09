@@ -8,12 +8,13 @@ Built as a single `index.html` at the Berkeley AI Builders Hackathon (Dec 4, 202
 
 ## What it does
 
+- **Calm onboarding** - one promise, a three-step setup wizard, and a roughly 25-second motion tour, with secondary map controls in a compact icon toolbar.
 - **Four visible agents** — EXTRACTOR → LINKER → PRIORITIZER → PLANNER. Each stage is its own strict-JSON Gemini call with validation, one corrective retry, and a cached/local fallback.
 - **UNDER THE HOOD** — a HUD panel that lights up each agent, streams a short output summary, and records per-stage timing.
 - **3D neural map** — glow-coded node types, priority rings, critical halos, animated growth, camera fly-to, and label collision avoidance.
-- **Per-node action plans** — steps, time estimates, and an EXECUTE agent that drafts step one.
+- **Per-node action plans** — steps, time estimates, and an Execute action that drafts step one.
 - **Focus path** — an ordered sequence across the graph, with a cinematic focus run and a synth insight overlay.
-- **Priority view** — four bands (DO NOW / SCHEDULE / DELEGATE / DROP) plus a live TOP 5.
+- **Priority view** — four bands (Do now / Schedule / Delegate / Drop) plus a live TOP 5.
 - **Calendar-aware scheduling** — import a Google Calendar `.ics`, see seven days of busy blocks in the timestrip, and let the planner slot focus tasks into real free time.
 - **Export to Google Calendar** — download the scheduled focus plan as a `.ics`.
 - **BRAIN LOAD gauge** — total urgency in the HUD, draining as tasks are completed.
